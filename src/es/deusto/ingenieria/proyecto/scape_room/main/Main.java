@@ -6,6 +6,7 @@ import es.deusto.ingenieria.proyecto.scape_room.gui.JFrameChat;
 import es.deusto.ingenieria.proyecto.scape_room.gui.JDialogHistoria;
 import java.util.ArrayList;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.JFrameCrearCargarpartida;
@@ -22,7 +23,7 @@ public class Main {
 		//JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
 		//JDialogHistoria ventanaLore = new JDialogHistoria();
 		//JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
-		JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
+		//JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
 		//JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
 		//JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
 		//JFramePantallaInicio ventanaInicio = new JFramePantallaInicio();
@@ -32,6 +33,8 @@ public class Main {
 		//JFrameChat ventanaChat = new JFrameChat();
 		//JFrameDocArmas documentoArmasSis = new JFrameDocArmas();
 		//JFrameModeloExpediente modelo=new JFrameModeloExpediente();
+		GestorBD gestorBD = new GestorBD();
+		gestorBD.crearTablas();
 	}
 
 }
