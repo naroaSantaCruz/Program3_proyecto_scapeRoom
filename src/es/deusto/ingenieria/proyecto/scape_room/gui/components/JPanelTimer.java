@@ -10,18 +10,23 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
+
 
 public class JPanelTimer extends JPanel{
 
 	private static final long serialVersionUID = 1L;
 	private JLabel labelTimer;
 	private HiloTimer hiloTimer;
-	private final int TIEMPO_INICIO; //en segundos
+	private final int TIEMPO_INICIO; //en minutos
 	private int minutos;
 	private int segundos;
+	private Partida partida;
 	
-	public JPanelTimer() {
-		TIEMPO_INICIO = 1800;
+	public JPanelTimer(Partida partida) {
+		this.partida = partida;
+		//TODO arreglar las unidades
+		TIEMPO_INICIO = partida.getTiempoTotal()-partida.getTiempoJugado();
 		minutos = TIEMPO_INICIO/60;
 		segundos = TIEMPO_INICIO%60;
 		
@@ -104,11 +109,12 @@ public class JPanelTimer extends JPanel{
 				try {
 					sleep(1000);
 				}catch(InterruptedException e) {
+					partida.setTiempoJugado(partida.getTiempoTotal()-i);
 					return;
 				}
 				SwingUtilities.invokeLater(()->labelTimer.setText(tiempo));
 			}
-			//PONER TEXTO FINAL DE EL ORDENADOR SE HA APAGADO
+			//TODO PONER TEXTO FINAL DE EL ORDENADOR SE HA APAGADO
 		}
 		
 		public synchronized void pausar() {
@@ -124,18 +130,4 @@ public class JPanelTimer extends JPanel{
 		}
 	}
 	
-	public static void main(String[] args) {
-		JFrame ventana = new JFrame("Prueba Timer");
-
-        JPanelTimer panel = new JPanelTimer();
-
-        ventana.add(panel);
-        ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        ventana.setUndecorated(true);
-        ventana.setSize(100, 50);
-        ventana.setLocationRelativeTo(null);
-        ventana.setVisible(true);
-        
-        panel.iniciarTimer();
-	}
 }

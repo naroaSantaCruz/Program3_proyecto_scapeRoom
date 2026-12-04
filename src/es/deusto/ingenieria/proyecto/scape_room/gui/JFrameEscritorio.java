@@ -30,6 +30,7 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonInicio;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JPanelTimer;
 
@@ -82,13 +83,14 @@ public class JFrameEscritorio extends JFrame{
 		private JDialogStickyNote nota;
 		private JDialogStickyNote notaPista;
 		
+		private Partida partida;
 		
 		
 		//HACER Q LAS STICKY NOTES NO SALGAN POR ENCIMA DE LOS JFRAMES
 		
 	
-	public JFrameEscritorio() {
-		// TODO Auto-generated constructor stub
+	public JFrameEscritorio(Partida partida) {
+		this.partida = partida;
 		crearFondo();
 		crearBarraAbajo();
 		crearMenuInicio();
@@ -99,10 +101,16 @@ public class JFrameEscritorio extends JFrame{
 		generarNotes();
 		configurarVentana();
 		this.setVisible(true);
-		SwingUtilities.invokeLater(() -> {
-			new JDialogVirus();         // se queda aquí hasta que el virus se cierra solo
-			panelTimer.iniciarTimer();  // el tiempo empieza justo después
-		});
+		if (partida.getTiempoJugado()==0){
+			SwingUtilities.invokeLater(() -> {
+				new JDialogVirus();         // se queda aquí hasta que el virus se cierra solo
+				panelTimer.iniciarTimer();							// el tiempo empieza justo después
+			});
+		}
+		else {
+			panelTimer.iniciarTimer();
+		}
+
 	
 	}
 		
@@ -294,7 +302,8 @@ public class JFrameEscritorio extends JFrame{
 	}
 	
 	private void crearPanelTimer() {
-		panelTimer = new JPanelTimer();
+		partida.getNombreJugador();
+		panelTimer = new JPanelTimer(partida);
 		int anchoPantalla = Toolkit.getDefaultToolkit().getScreenSize().width; //IA
 		panelTimer.setBounds(anchoPantalla - 180, 20, 160, 50);
 		imagenFondo.add(panelTimer, 0);
@@ -447,7 +456,7 @@ public class JFrameEscritorio extends JFrame{
 					"¿Quieres reiniciar la partida?", "Apagar", JOptionPane.YES_NO_OPTION);
 			if (r == JOptionPane.YES_OPTION) {
 				JFrameEscritorio.this.dispose();
-				new JFrameEscritorio();
+				new JFrameEscritorio(partida);
 				panelTimer.terminarHilo();
 		}
 			

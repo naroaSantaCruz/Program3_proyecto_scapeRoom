@@ -24,6 +24,7 @@ public class Partida {
 	private TipoFinal tipoFinal;
 	
 	//Información para el transcurso de la partida
+	//TODO PONER EL PENDRIVE Y EL PUZZLE DEL ENCRIPTADO
 	
 	//Información para el guardado de la partida
 	
@@ -33,11 +34,16 @@ public class Partida {
 		this.nombreJugador = nombreJugador;
 		this.saltarIntro = saltarIntro;
 		this.dificultad = dificultad;
-		setTiempoTotal();
+		this.tiempoTotal = dificultad.getTiempo();
 		this.tiempoJugado = 0;
 		this.fechaInicio = LocalDateTime.now();
 		this.completada = false;
 		
+	}
+	
+	public void reiniciar() {
+		this.tiempoJugado = 0;
+		this.completada = false;
 	}
 	
 	
@@ -53,11 +59,6 @@ public class Partida {
 
 	public int getTiempoTotal() {
 		return tiempoTotal;
-	}
-
-	private void setTiempoTotal() {
-		//ponerlo en vase a la dificultad
-		this.tiempoTotal = 30;
 	}
 
 	public int getTiempoJugado() {

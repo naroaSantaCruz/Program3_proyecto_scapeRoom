@@ -30,4 +30,13 @@ public enum Dificultad {
 			default -> new ImageIcon("images/menu_opciones_juego/dificultadMedia.png");					
 		};				
 	}
+	
+	// ----------------------------------------------------------------------------
+	public int getTiempo() {
+		return switch (this) {
+			case FACIL -> 90;
+			case MEDIA -> 60;
+			case DIFICIL -> 30;
+		};
+	}
 }

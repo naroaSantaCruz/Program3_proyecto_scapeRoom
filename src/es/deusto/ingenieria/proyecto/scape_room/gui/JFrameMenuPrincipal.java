@@ -154,8 +154,10 @@ public class JFrameMenuPrincipal extends JFrame{
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				//Para prbar que funciona
+				//Hacer que se carguen de la base de datos
 				ArrayList<Partida> partidasPrueba = new ArrayList<Partida>();
 				partidasPrueba.add(new Partida("Naroa", false, Dificultad.MEDIA));
+				partidasPrueba.get(0).setTiempoJugado(20);
 				partidasPrueba.add(new Partida("Aitor", true, Dificultad.FACIL));
 				partidasPrueba.add(new Partida("Leire", false, Dificultad.DIFICIL));
 				partidasPrueba.add(new Partida("Unai", true, Dificultad.MEDIA));

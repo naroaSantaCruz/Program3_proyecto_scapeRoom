@@ -30,6 +30,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
+
 public class JFramePantallaInicio extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -58,7 +60,10 @@ public class JFramePantallaInicio extends JFrame {
 	private JButton botonVentana;
 	private JDialogTextoInicio ventanaTextoInicio;
 	
-	public JFramePantallaInicio() {
+	private Partida partida;
+	
+	public JFramePantallaInicio(Partida partida) {
+		this.partida = partida;
 		
 		// CONFIGURACIÓN DEL FONDO
 		this.setTitle("Pantalla Inicio");
@@ -131,7 +136,7 @@ public class JFramePantallaInicio extends JFrame {
 	    	int opcion = JOptionPane.showConfirmDialog(JFramePantallaInicio.this, "¿Quieres reiniciar?",
 	    			"Reiniciar", JOptionPane.YES_NO_OPTION);
 	    	if ( opcion == JOptionPane.YES_OPTION ) {
-	    		new JFramePantallaInicio();
+	    		new JFramePantallaInicio(partida);
 	    		this.dispose();
 	    	}
 	    });
@@ -314,7 +319,7 @@ public class JFramePantallaInicio extends JFrame {
 	        return;
 	    }
 	    if (usuarioIngresado.equals("Lia") && contraIngresada.equals("L1@!2461")) {
-	        JFrameEscritorio escritorio = new JFrameEscritorio();
+	        JFrameEscritorio escritorio = new JFrameEscritorio(partida);
 	        this.dispose();
 	        
 	    } else {
@@ -322,8 +327,8 @@ public class JFramePantallaInicio extends JFrame {
 	    }
 	}
 	
-	public static void main(String[] args) {
-		JFramePantallaInicio ventanaInicio = new JFramePantallaInicio();
-	}
+//	public static void main(String[] args) {
+//		JFramePantallaInicio ventanaInicio = new JFramePantallaInicio();
+//	}
 
 }

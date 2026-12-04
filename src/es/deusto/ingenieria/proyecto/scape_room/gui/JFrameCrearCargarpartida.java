@@ -19,8 +19,10 @@ import java.util.HashSet;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
@@ -56,7 +58,7 @@ public class JFrameCrearCargarpartida extends JFrame{
 	private JBotonMenu bEliminarPartida;
 	private JBotonMenu bCargarPartida;
 
-	
+	private int partidaSel = -1;
 	private ArrayList<Partida> partidasEmpezadas;
 
 	
@@ -68,7 +70,7 @@ public class JFrameCrearCargarpartida extends JFrame{
 				
 		panelCentral.setBorder(BorderFactory.createEmptyBorder(100, 80, 30, 80));
 		panelCentral.setOpaque(false);
-		//panelPrincipal.setBackground(new Color(1, 51, 105));
+
 		panelPrincipal.setOpaque(false);
 		panelPrincipal.add(panelCentral, BorderLayout.CENTER);
 		panelPrincipal.add(panelFooter, BorderLayout.SOUTH);
@@ -103,10 +105,7 @@ public class JFrameCrearCargarpartida extends JFrame{
 
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				JDialogHistoria dialog = new JDialogHistoria();
-				JFramePantallaInicio pantallaInicio = new JFramePantallaInicio();
-				JFrameCrearCargarpartida.this.dispose();
-
+				JFrameConfigCrearPartida ventanaCrear = new JFrameConfigCrearPartida(JFrameCrearCargarpartida.this);
 			}
 
 			@Override
@@ -163,6 +162,7 @@ public class JFrameCrearCargarpartida extends JFrame{
 				panelPartida.setOpaque(false);
 				panelPartida.setBorder(new BordePanelesMenu());
 				panelPartida.setBackground(new Color(43,104,157));
+				final int partidaIndice = i;
 				
 				panelPartida.addMouseListener(new MouseAdapter() {
 
@@ -172,6 +172,11 @@ public class JFrameCrearCargarpartida extends JFrame{
 						bEliminarPartida.setVisible(true);
 						panelPartida.setOpaque(true);
 						panelPartida.repaint();
+						if (partidaSel != -1) {
+							panelPartidas[partidaSel].setOpaque(false);
+							panelPartidas[partidaSel].repaint();
+						}
+						partidaSel = partidaIndice;
 					}
 
 					@Override
@@ -182,8 +187,11 @@ public class JFrameCrearCargarpartida extends JFrame{
 
 					@Override
 					public void mouseExited(MouseEvent e) {
-						panelPartida.setOpaque(false);
-						panelPartida.repaint();
+						if (partidaSel != partidaIndice) {
+							panelPartida.setOpaque(false);
+							panelPartida.repaint();
+						}
+						
 					}
 					
 					
@@ -237,8 +245,14 @@ public class JFrameCrearCargarpartida extends JFrame{
 		bCargarPartida.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
-				JFrameCrearCargarpartida.this.dispose();
+				if (partidaSel != -1) {
+					JFrameEscritorio ventanaEscritorio = new JFrameEscritorio(partidasEmpezadas.get(partidaSel));
+					JFrameCrearCargarpartida.this.dispose();
+				}
+				else {
+					JOptionPane.showConfirmDialog(null, "No hay ninguna partida seleccionada para cargar.");
+				}
+				
 			}
 		});
 		bEliminarPartida.addMouseListener(new MouseAdapter() {
