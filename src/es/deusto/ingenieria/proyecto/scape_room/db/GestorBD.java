@@ -4,6 +4,8 @@ import java.sql.Statement;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class GestorBD {
@@ -75,6 +77,52 @@ public class GestorBD {
 			System.err.format("[DB] Error al crear tablas: %s\n", e.getMessage());
 		}
 		
+	}
+	
+	
+	/*public void crearPartida(String nombreJugador, String dificultad,
+			int tiempoTotal, boolean saltarIntro) {
+		
+		String sqlPrendrive="INSERT INTO PENDRIVE (DOC_ARMAS_SIS,DOC_ARMAS_FJ,DOC_ASESINATOS,DOC_CORRUPTOS,"
+				+ "DOC_EXPEDIENTE_JEFE) VALUES(?,?,?,?,?)";
+		String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
+		String sqlPartida="INSERT INTO PARTIDA (ID_PD, ID_CR, TIEMPO_TOTAL, DIFICULTAD, TIEMPO_JUGADO,COMPLETADA, "
+				+ "NOMBRE_JUGADOR, FECHA_INICIO, SALTAR_INTRO, TIPO_FINAL) VALUES (?, ?, ?, ?, 0, 0, ?, ?, ?, ?)";
+		
+	}*/
+	
+	public int crearPartida(String nombreJugador, String dificultad,
+			int tiempoTotal, boolean saltarIntro) {
+
+		int idPartida = -1;
+
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
+			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
+			pstmt.execute();
+			pstmt.close();
+			
+			String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
+			pstmt=con.prepareStatement(sqlCriptico);
+			ResultSet rs=pstmt.executeQuery();
+			
+			if(!rs.next()) {
+				System.err.println("\n* No hay crípticos en la tabla CRIPTICO");
+				rs.close();
+				pstmt.close();
+				return -1;
+			}
+			int idCr = rs.getInt("ID_CR"); //lee el valor de la columna ID_CR de la fila actual y lo guarda en idCr.
+			rs.close();
+			pstmt.close();
+			
+
+		} catch (Exception ex) {
+			System.err.format("\n* Error al crear la partida: %s", ex.getMessage());
+			ex.printStackTrace();
+		}
+
+		return idPartida;
 	}
 
 }
