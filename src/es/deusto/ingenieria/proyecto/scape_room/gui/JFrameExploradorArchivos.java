@@ -8,6 +8,7 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.Window;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Arrays;
@@ -28,13 +29,19 @@ import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.JTree;
+import javax.swing.SwingUtilities;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.TreePath;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
+
 public class JFrameExploradorArchivos extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	
+	private Partida partida;
 	
 	private JPanel pIzquierda;
 	private JPanel pCentro;
@@ -54,7 +61,9 @@ public class JFrameExploradorArchivos extends JFrame {
 	
 	private ImageIcon flechaArriba = new ImageIcon("images/explorador_archivos/flecha-hacia-arriba.png");
 
-	public JFrameExploradorArchivos() {
+	public JFrameExploradorArchivos(Partida partida) {
+		this.partida = partida;
+		
 		this.setTitle("Explorador de archivos");
 		this.setLayout( new BorderLayout() );
 		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -364,14 +373,42 @@ public class JFrameExploradorArchivos extends JFrame {
 		panelElementos.setOpaque(false);
 		JLabel labelTitulo = new JLabel("Acceso rápido");
 		panelArriba.add(labelTitulo,BorderLayout.NORTH);
+		
 		JLabel panelEscritorio = new JLabel("Escritorio");
 		establecerIconoLabel(panelEscritorio, true);
+		panelEscritorio.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if ( e.getClickCount() == 2 && e.getButton() == MouseEvent.BUTTON1 ) {
+					Window ventana = SwingUtilities.getWindowAncestor(panelEscritorio);
+					int respuesta = JOptionPane.showConfirmDialog(
+	                        panel, "¿Deseas volver al Escritorio?","Abrir elemento",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
+	                    if (respuesta == JOptionPane.YES_OPTION) {
+	                        if ( ventana != null ) {
+	                        	ventana.dispose();
+	                        }
+	                    }
+				}
+			}
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				panelEscritorio.setBackground(new Color(215, 232, 250));
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				panelEscritorio.setBackground(Color.WHITE);
+			}
+		});
+		
 		JLabel panelDocumentos = new JLabel("Documentos");
 		establecerIconoLabel(panelDocumentos, true);
+		
 		JLabel panelImagenes = new JLabel("Imágenes");
 		establecerIconoLabel(panelImagenes, true);
+		
 		JLabel panelPapelera = new JLabel("Papelera");
 		establecerIconoLabel(panelPapelera, true);
+		
 		panelElementos.add(panelEscritorio);
 		panelElementos.add(panelDocumentos);
 		panelElementos.add(panelImagenes);
@@ -423,7 +460,7 @@ public class JFrameExploradorArchivos extends JFrame {
 			public void mouseEntered(MouseEvent e) {
 				btnTablaArmas.setContentAreaFilled(true);
 				btnTablaArmas.setBackground(new Color(215, 232, 250));
-				btnTablaArmas.setBorderPainted(true);;
+				btnTablaArmas.setBorderPainted(true);
 			}
 			
 			@Override
@@ -574,7 +611,8 @@ public class JFrameExploradorArchivos extends JFrame {
 	}
 	
 	public static void main(String[] args) {
-		JFrameExploradorArchivos exploradorArchivos = new JFrameExploradorArchivos();
+		Partida partida = new Partida("jugador random", true, Dificultad.FACIL);
+		JFrameExploradorArchivos exploradorArchivos = new JFrameExploradorArchivos(partida);
 	}
 
 }

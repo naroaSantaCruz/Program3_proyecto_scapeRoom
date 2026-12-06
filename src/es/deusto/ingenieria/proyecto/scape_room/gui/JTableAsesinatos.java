@@ -8,6 +8,8 @@ import java.awt.Font;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -33,6 +35,10 @@ public class JTableAsesinatos extends JFrame {
 	
 	private Font fuenteHeaders = new Font("Arial",Font.BOLD,17);
 	private Font fuenteTexto = new Font("Arial",Font.BOLD,14);
+	
+	private ImageIcon imagenExpediente = new ImageIcon( 
+			new ImageIcon ("images/pantalla_inicio/icono_inicio_usuario.png").getImage().
+					getScaledInstance(50, 50, Image.SCALE_SMOOTH));
 
 	public JTableAsesinatos() {
 		JTableAsesinatosModel modelo = new JTableAsesinatosModel(RUTA_FICHERO);
@@ -125,32 +131,11 @@ public class JTableAsesinatos extends JFrame {
 					
 					return panel;
 				} else if ( column == 6 ) {
-					JPanel panel = new JPanel(new GridBagLayout());
-					JButton btnExpediente = new JButton();
-					ImageIcon imagenBtn = new ImageIcon("images/pantalla_inicio/icono_inicio_usuario.png");
-					Image imagenEscalada = imagenBtn.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-					btnExpediente.setIcon(new ImageIcon(imagenEscalada));
-					btnExpediente.setBorderPainted(false);
-					btnExpediente.setBorder(null);
-					btnExpediente.setOpaque(false);
-					btnExpediente.setFocusPainted(false);
-					btnExpediente.addActionListener( e -> crearExpediente(value.toString()) );
-					panel.add(btnExpediente);
-					if ( isSelected ) {
-						panel.setBackground(tabla.getSelectionBackground());
-						panel.setBackground(tabla.getSelectionBackground());
-					} else {
-						if ( row % 2 == 0 ) {
-							panel.setBackground(new Color(26, 26, 28));
-						} else {
-							panel.setBackground(new Color(38, 38, 42));
-						}
-					}
-					return panel;
+					result.setText("");
+					result.setIcon(imagenExpediente);
 				}
 				
 				if ( isSelected ) {
-					result.setBackground(tabla.getSelectionBackground());
 					result.setBackground(tabla.getSelectionBackground());
 				} else {
 					if ( row % 2 == 0 ) {
@@ -163,6 +148,21 @@ public class JTableAsesinatos extends JFrame {
 				return result;
 			}
 		};
+		
+		tabla.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if ( e.getClickCount() == 2 && e.getButton() == MouseEvent.BUTTON1 ) {
+					int fila = tabla.rowAtPoint(e.getPoint());
+					int columna = tabla.columnAtPoint(e.getPoint());
+					
+					if ( columna == 6 && fila >= 0 ) {
+						Object info = tabla.getValueAt(fila, columna);
+						crearExpediente(info.toString());
+					}
+				}
+			}
+		});
 		
 		tabla.setSelectionBackground(new Color(135, 32, 44));
 		tabla.setSelectionForeground(Color.WHITE);
