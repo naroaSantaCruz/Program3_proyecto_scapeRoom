@@ -512,7 +512,7 @@ public class JFrameEscritorio extends JFrame{
 			public void mouseClicked(MouseEvent e) {
 				if (e.getClickCount() == 2) { 
 					if (ventanaArchivos == null) { // solo la primera vez
-						ventanaArchivos = new JFrameExploradorArchivos();
+						ventanaArchivos = new JFrameExploradorArchivos(partida);
 						prepararVentana(ventanaArchivos, bArchivos);
 					}
 					mostarApp(ventanaArchivos, bArchivos);
