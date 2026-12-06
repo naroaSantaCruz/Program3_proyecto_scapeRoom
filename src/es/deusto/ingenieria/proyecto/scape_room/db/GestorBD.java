@@ -1,6 +1,15 @@
 package es.deusto.ingenieria.proyecto.scape_room.db;
 
 import java.sql.Statement;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+
+
+import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Pendrive;
+import es.deusto.ingenieria.proyecto.scape_room.domain.TipoFinal;
+
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -14,7 +23,6 @@ public class GestorBD {
 	protected static final String CONNECTION_STRING = "jdbc:sqlite:" + DATABASE_FILE;
 
 	public void crearTablas() {
-		// TODO Auto-generated constructor stub
 		try {
 			File dbFile = new File(DATABASE_FILE);
 			
@@ -123,6 +131,55 @@ public class GestorBD {
 		}
 
 		return idPartida;
+	}
+	
+	public ArrayList<Partida> cargarPartida(boolean terminada) {
+		String sentencia = "SELECT * FROM PARTIDA WHERE COMPLETADA == ?";
+		ArrayList<Partida> partidas = new ArrayList<Partida>();
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				Statement stmt = con.createStatement()) {
+				
+				stmt.execute("PRAGMA foreign_keys = ON");
+				
+				try(PreparedStatement pstmt = con.prepareStatement(sentencia)){
+					pstmt.setBoolean(1, terminada);
+					
+					ResultSet resultado = pstmt.executeQuery();
+					while (resultado.next()) {
+						int idPartida = resultado.getInt("ID_PART");
+						int idCrip = resultado.getInt("ID_CR");
+						int tiempo_total = resultado.getInt("TIEMPO_TOTAL");
+						Dificultad dificultad = Dificultad.valueOf(resultado.getString("DIFICULTAD"));
+						int tiempoJugado = resultado.getInt("TIEMPO_JUGADO");
+						boolean completada = resultado.getBoolean("COMPLETADA");
+						String nombre = resultado.getString("NOMBRE_JUGADOR");
+						LocalDateTime fechaInicio = LocalDateTime.parse(resultado.getString("FECHA_INICIO"));
+						LocalDateTime fechaFin = null;
+						TipoFinal tipoFinal = TipoFinal.valueOf(resultado.getString("TIPO_FINAL"));
+						if (terminada) {
+							fechaFin = LocalDateTime.parse(resultado.getString("FECHA_FIN"));
+						};
+						boolean saltarIntro = resultado.getBoolean("SALTAR_INTRO");
+						
+						//Busacar y cargar el pendrive en base al id
+						
+						Partida partida = new Partida(tiempo_total, dificultad, tiempoJugado, completada, 
+								nombre, fechaInicio, fechaFin, saltarIntro, tipoFinal, null, idCrip, idPartida);
+						
+						partidas.add(partida);
+					};
+				}
+					
+				catch(SQLException e) {
+					System.err.format("[DB] Error al cargar las partidas: %s\n", e.getMessage());
+				}
+				
+			} catch (SQLException e) {
+				System.err.format("[DB] Error al crear tablas: %s\n", e.getMessage());
+			}
+		
+		return partidas;
 	}
 
 }

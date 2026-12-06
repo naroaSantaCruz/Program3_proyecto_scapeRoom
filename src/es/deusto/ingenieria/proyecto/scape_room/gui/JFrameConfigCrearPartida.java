@@ -1,11 +1,14 @@
 package es.deusto.ingenieria.proyecto.scape_room.gui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -16,6 +19,7 @@ import javax.swing.JTextField;
 
 import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
+import es.deusto.ingenieria.proyecto.scape_room.gui.components.BordePanelesMenu;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonMenu;
 
 public class JFrameConfigCrearPartida extends JFrame{
@@ -34,20 +38,27 @@ public class JFrameConfigCrearPartida extends JFrame{
 	
 	private Partida partida;
 	private JFrame ventanaPadre;
+	private final Font FUENTE_TITULO = new Font("Bahnschrift",Font.BOLD,23);
+	private final Font FUENTE_TEXTO = new Font("Bahnschrift",Font.BOLD,20);
+
 	
 	public JFrameConfigCrearPartida(JFrameCrearCargarpartida ventanaPadre) {
 		this.ventanaPadre = ventanaPadre;
 		panelPrincipal = new JPanel(new BorderLayout());
-		panelInfo = new JPanel(new GridLayout(3,2));
+		panelInfo = new JPanel(new GridLayout(3,2,5,25));
 		panelBotones = new JPanel();
 		
 		JLabel labelNombre = new JLabel("Nombre del jugador: ");
+		labelNombre.setFont(FUENTE_TEXTO);
 		JLabel labelDificultad = new JLabel("Selecciona la dificultad: ");
-		JLabel labelIntro = new JLabel("¿Quiéres omitir el tutorial y la introducción? ");
+		labelDificultad.setFont(FUENTE_TEXTO);
+		JLabel labelIntro = new JLabel("Omitir tutorial e introducción: ");
+		labelIntro.setFont(FUENTE_TEXTO);
 		
 		nombreJugador = new JTextField();
 		cbDificultad = new JComboBox<Dificultad>(Dificultad.values());
-		intro = new JCheckBox("Saltar");
+		intro = new JCheckBox(" Saltar");
+		intro.setFont(FUENTE_TEXTO);
 		
 		panelInfo.add(labelNombre);
 		panelInfo.add(nombreJugador);
@@ -57,6 +68,8 @@ public class JFrameConfigCrearPartida extends JFrame{
 		panelInfo.add(intro);
 		
 		JLabel titulo = new JLabel("NUEVA PARTIDA");
+		titulo.setHorizontalAlignment(JLabel.CENTER);
+		titulo.setFont(FUENTE_TITULO);
 		
 		bCancelar = new JBotonMenu("Cancelar");
 		bCrear = new JBotonMenu("Crear");
@@ -64,12 +77,15 @@ public class JFrameConfigCrearPartida extends JFrame{
 		panelBotones.add(bCrear);
 		panelBotones.add(bCancelar);
 		
+		panelPrincipal.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+		
 		panelPrincipal.add(titulo, BorderLayout.NORTH);
 		panelPrincipal.add(panelInfo, BorderLayout.CENTER);
 		panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
 		
 
 		ponerEscchadoresBotones();
+		this.setUndecorated(true);
 		this.setContentPane(panelPrincipal);
 		this.setSize(new Dimension(700,400));
 		this.setLocationRelativeTo(null);
@@ -102,7 +118,12 @@ public class JFrameConfigCrearPartida extends JFrame{
 	}
 	
 	private Partida crearPartida() {
-		Partida partida = new Partida(nombreJugador.getText(), intro.isSelected(),
+		String nombre = nombreJugador.getText();
+		if (nombre.equals("")) {
+			nombre = "jugador_sin_nombre";
+		}
+
+		Partida partida = new Partida(nombre, intro.isSelected(),
 				(Dificultad)cbDificultad.getSelectedItem());
 		
 		return partida;

@@ -13,6 +13,7 @@ import javax.swing.JOptionPane;
 
 
 public class Partida {
+	static int GENERAR_ID = 0;
 	//Información necesaria para la creación de la partida
 	private int tiempoTotal;
 	private Dificultad dificultad;
@@ -25,13 +26,16 @@ public class Partida {
 	private TipoFinal tipoFinal;
 	
 	//Información para el transcurso de la partida
-	//TODO PONER EL PENDRIVE Y EL PUZZLE DEL ENCRIPTADO
+	Pendrive pendrive;
 	
 	//Información para el guardado de la partida
+	private int idCriptico;
+	private int idPartida;
 	
 
 	public Partida(String nombreJugador, boolean saltarIntro, Dificultad dificultad) {
 		super();
+		//Que al llamar a la BD devuelva el id de la partida y se le asigne al atributo después
 		this.nombreJugador = nombreJugador;
 		this.saltarIntro = saltarIntro;
 		this.dificultad = dificultad;
@@ -39,9 +43,34 @@ public class Partida {
 		this.tiempoJugado = 0;
 		this.fechaInicio = LocalDateTime.now();
 		this.completada = false;
+		this.pendrive = new Pendrive(null, null, null, null, null);
+		//llamar a crear la partida y que te devuelva el id
+		//asignar el id
 		
 	}
 	
+	
+	
+	public Partida(int tiempoTotal, Dificultad dificultad, int tiempoJugado, boolean completada, String nombreJugador,
+			LocalDateTime fechaInicio, LocalDateTime fechaFin, boolean saltarIntro, TipoFinal tipoFinal,
+			Pendrive pendrive, int idCriptico, int idPartida) {
+		super();
+		this.tiempoTotal = tiempoTotal;
+		this.dificultad = dificultad;
+		this.tiempoJugado = tiempoJugado;
+		this.completada = completada;
+		this.nombreJugador = nombreJugador;
+		this.fechaInicio = fechaInicio;
+		this.fechaFin = fechaFin;
+		this.saltarIntro = saltarIntro;
+		this.tipoFinal = tipoFinal;
+		this.pendrive = pendrive;
+		this.idCriptico = idCriptico;
+		this.idPartida = idPartida;
+	}
+
+
+
 	public void reiniciar() {
 		this.tiempoJugado = 0;
 		this.completada = false;
