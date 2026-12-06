@@ -40,6 +40,10 @@ public class Partida {
 		this.fechaInicio = LocalDateTime.now();
 		this.completada = false;
 		
+		//llamar a funcion crear partida de la BD
+		//llamas al constructor del pendrive (clase)
+		//elegir criptico aleatorio de la BD (comentarle a Goiz que si hace una clase 'criptico' puede hacer una funcion 'elegir aleatorio')
+		
 	}
 	
 	public void reiniciar() {

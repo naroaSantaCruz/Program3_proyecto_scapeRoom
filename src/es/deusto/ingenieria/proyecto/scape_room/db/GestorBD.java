@@ -124,5 +124,5 @@ public class GestorBD {
 
 		return idPartida;
 	}
-
+	
 }

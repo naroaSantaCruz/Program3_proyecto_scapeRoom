@@ -18,6 +18,8 @@ public class Pendrive {
 		this.doc_asesinatos = doc_asesinatos;
 		this.doc_corruptos = doc_corruptos;
 		this.doc_expediente_jefe = doc_expediente_jefe;
+		
+		//crear pendrive en la BD 
 	}
 
 	//funciones para ver o actualizar los estados (enum) de cada documento
