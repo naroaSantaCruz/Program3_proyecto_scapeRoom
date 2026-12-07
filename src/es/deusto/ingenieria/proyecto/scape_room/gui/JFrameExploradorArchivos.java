@@ -246,74 +246,15 @@ public class JFrameExploradorArchivos extends JFrame {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				TreePath rutaNodoSelec = tree.getPathForLocation(e.getX(), e.getY());
+				if ( rutaNodoSelec == null ) {
+					return;
+				}
+				
 				DefaultMutableTreeNode nodoSelec = (DefaultMutableTreeNode) rutaNodoSelec.getLastPathComponent();
 				String nombreArchivo = nodoSelec.getUserObject().toString();
+				
 				if ( e.getClickCount() == 1 ) {
-					if ( rutaNodoSelec != null ) {
-						if ( !nodoSelec.isLeaf() ) {
-							generarPaneles(nombreArchivo, panel);
-						} else {
-							if ( nombreArchivo.equals("Terminal") ) {
-								int respuesta = JOptionPane.showConfirmDialog(
-					                    panel, "¿Deseas abrir la Terminal?","Abrir elemento",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
-					                if (respuesta == JOptionPane.YES_OPTION) {
-					                    new JFrameTerminal();
-					                }
-							} else if ( nombreArchivo.equals("Chat") ) {
-								int respuesta = JOptionPane.showConfirmDialog(
-					                    panel, "¿Deseas abrir el Chat?","Abrir elemento",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
-					                if (respuesta == JOptionPane.YES_OPTION) {
-					                    new JFrameChat();
-					                }
-							} else if ( nombreArchivo.equals("Papelera") ) {
-								int respuesta = JOptionPane.showConfirmDialog(
-					                    panel, "¿Deseas abrir la Papelera?","Abrir elemento",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
-					                if (respuesta == JOptionPane.YES_OPTION) {
-					                    new JFramePapelera();
-					                }
-							} else if ( nombreArchivo.equals("Facturas") ) {
-								generarPaneles("Facturas", panel);
-							} else if ( nombreArchivo.equals("Asesinatos") ) {
-								JPasswordField contrasena = new JPasswordField();
-								contrasena.setPreferredSize(new Dimension(200,30));
-								JLabel labelContra = new JLabel("Contraseña:");
-								JPanel panelContra = new JPanel();
-								panelContra.add(labelContra);
-								panelContra.add(contrasena);
-								panelContra.setPreferredSize(new Dimension(300,50));
-								while ( true ) {
-									int respuesta = JOptionPane.showConfirmDialog(
-					                        panel, panelContra, "Acceso ENCRIPTADO",
-					                        JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-									if ( respuesta != JOptionPane.OK_OPTION ) {
-										JPanel nuevoPanel = new JPanel();
-										nuevoPanel.setLayout(new BorderLayout());
-										panel.removeAll();
-										panel.add(nuevoPanel, BorderLayout.CENTER);
-										panel.revalidate();
-										panel.repaint();
-										return;
-									}
-					            	String contraIntroducida = String.valueOf(contrasena.getPassword());
-					                if ( contraIntroducida.equals("paro") ) {
-					                	JPanel nuevoPanel = crearPanelAsesinatos();
-										panel.removeAll();
-										panel.add(nuevoPanel, BorderLayout.CENTER);
-										panel.revalidate();
-										panel.repaint();
-										seleccionarNodoEnTree("Asesinatos");
-										return;
-					                } else {
-					                	JOptionPane.showMessageDialog(panel,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
-					                }
-								}
-							} else if ( nombreArchivo.contains(".png") ) {
-								String ruta = "images/fotos_pistas_chat/"+nombreArchivo;
-								System.out.println(ruta);
-								new JFrameVisualizarImagenes(ruta, panel);
-							}
-						}
-					}
+					abrirElemento(nombreArchivo);
 				}
 			}
 		};
@@ -391,22 +332,6 @@ public class JFrameExploradorArchivos extends JFrame {
 		panel.setBackground(Color.WHITE);
 		
 		return panel;
-	}
-	
-	private JPanel crearPanelEscritorio() {
-		return crearPanelArchivos("Escritorio",mapaTree.get("Escritorio"));
-	}
-	
-	private JPanel crearPanelDocumentos() {
-		return crearPanelArchivos("Documentos",mapaTree.get("Documentos"));
-	}
-	
-	private JPanel crearPanelPapelera() {
-		return crearPanelArchivos("Papelera",mapaTree.get("Papelera"));
-	}
-	
-	private JPanel crearPanelImagenes() {
-		return crearPanelArchivos("Imágenes",mapaTree.get("Imágenes"));
 	}
 	
 	private JPanel crearPanelFacturas() {
@@ -502,6 +427,7 @@ public class JFrameExploradorArchivos extends JFrame {
 				establecerIcono(btnArchivo,false);
 				settingsBtn(btnArchivo);
 				btnArchivo.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
+				btnArchivo.addActionListener(e -> abrirElemento(archivo));
 				panelArchivos.add(btnArchivo);
 			}
 		}
@@ -528,6 +454,7 @@ public class JFrameExploradorArchivos extends JFrame {
 			establecerIcono(btnArchivo,false);
 			settingsBtn(btnArchivo);
 			btnArchivo.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
+			btnArchivo.addActionListener(e -> abrirElemento(archivo));
 			panelArchivos.add(btnArchivo);
 		}
 		JScrollPane scroll = new JScrollPane(panelArchivos);
@@ -628,21 +555,12 @@ public class JFrameExploradorArchivos extends JFrame {
 		if ( nombre.equals("Este equipo")) {
 			nuevoPanel = crearPanelCentralEsteEquipo();
 			txtRuta.setText("Este equipo");
-		} else if ( nombre.equals("Escritorio")) {
-			nuevoPanel = crearPanelEscritorio();
-			txtRuta.setText("Este equipo > Escritorio");
-		} else if ( nombre.equals("Documentos")) {
-			nuevoPanel = crearPanelDocumentos();
-			txtRuta.setText("Este equipo > Documentos");
-		} else if ( nombre.equals("Papelera")) {
-			nuevoPanel = crearPanelPapelera();
-			txtRuta.setText("Este equipo > Papelera");
-		} else if ( nombre.equals("Imágenes")) {
-			nuevoPanel = crearPanelImagenes();
-			txtRuta.setText("Este equipo > Imágenes");
 		} else if ( nombre.equals("Facturas") ) {
 			nuevoPanel = crearPanelFacturas();
 			txtRuta.setText("Este equipo > Facturas");
+		} else if ( mapaTree.containsKey(nombre) ) {
+			nuevoPanel = crearPanelArchivos(nombre, mapaTree.get(nombre));
+			txtRuta.setText("Este equipo > " + nombre);
 		}
 		
 		if ( nuevoPanel != null ) {
@@ -702,6 +620,86 @@ public class JFrameExploradorArchivos extends JFrame {
 				jTreeArchivos.scrollPathToVisible(path);
 				return;
 			}
+		}
+	}
+	
+	private void abrirElemento(String nombre) {
+		if ( mapaTree.containsKey(nombre) || nombre.equals("Este equipo") ) {
+			if ( nombre.equals("Asesinatos") ) {
+				accesoCarpetaAsesinatos();
+			} else {
+				generarPaneles(nombre, pCentro);
+			}
+		}
+		
+		switch (nombre) {
+		case "Terminal":
+			if (confirmarApertura("la Terminal")) new JFrameTerminal();
+			break;
+		case "Chat":
+			if (confirmarApertura("el Chat")) new JFrameChat();
+			break;
+		case "Papelera":
+			if (confirmarApertura("la Papelera")) new JFramePapelera();
+			break;
+		case "familia_fjerda.jpg":
+			new JFrameVisualizarImagenes("images/explorador_archivos/familia_fjerda.jpg", pCentro);
+			break;
+		default: 
+			if (nombre.endsWith(".png")) {
+                new JFrameVisualizarImagenes("images/fotos_pistas_chat/" + nombre, pCentro);
+            } else if (nombre.startsWith("Doc")) {
+                System.out.println("Abriendo documento: " + nombre);
+            } else {
+                JOptionPane.showMessageDialog(this, "No hay ninguna acción asociada a: " + nombre);
+            }
+            break;
+		}
+	}
+	
+	public boolean confirmarApertura(String nombreApp) {
+		int respuesta = JOptionPane.showConfirmDialog(
+	            pCentro, "¿Deseas abrir " + nombreApp + "?", "Abrir elemento",
+	            JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+	    return respuesta == JOptionPane.YES_OPTION;
+	}
+	
+	public void accesoCarpetaAsesinatos() {
+		JPasswordField contrasena = new JPasswordField();
+		contrasena.setPreferredSize(new Dimension(200,30));
+		
+		JLabel labelContra = new JLabel("Contraseña:");
+		JPanel panelContra = new JPanel();
+		panelContra.add(labelContra);
+		panelContra.add(contrasena);
+		panelContra.setPreferredSize(new Dimension(300,50));
+		
+		while ( true ) {
+			contrasena.setText("");
+			int respuesta = JOptionPane.showConfirmDialog(
+                    pCentro, panelContra, "Acceso ENCRIPTADO",
+                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+			if ( respuesta != JOptionPane.OK_OPTION ) {
+				JPanel nuevoPanel = new JPanel();
+				nuevoPanel.setLayout(new BorderLayout());
+				pCentro.removeAll();
+				pCentro.add(nuevoPanel, BorderLayout.CENTER);
+				pCentro.revalidate();
+				pCentro.repaint();
+				return;
+			}
+        	String contraIntroducida = String.valueOf(contrasena.getPassword());
+            if ( contraIntroducida.equals("paro") ) {
+            	JPanel nuevoPanel = crearPanelAsesinatos();
+				pCentro.removeAll();
+				pCentro.add(nuevoPanel, BorderLayout.CENTER);
+				pCentro.revalidate();
+				pCentro.repaint();
+				seleccionarNodoEnTree("Asesinatos");
+				return;
+            } else {
+            	JOptionPane.showMessageDialog(pCentro,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
+            }
 		}
 	}
 	
