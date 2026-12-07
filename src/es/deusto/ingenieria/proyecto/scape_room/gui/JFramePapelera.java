@@ -50,7 +50,7 @@ public class JFramePapelera extends JFrame {
 		btnArchivo = new JButton();
 		Image imagenArbolEscalada = imagenArbol.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
 		btnArchivo.setIcon( new ImageIcon(imagenArbolEscalada) );
-		btnArchivo.addActionListener( e -> new JFrameVisualizarImagenes(rutaImagen, this));
+		btnArchivo.addActionListener( e -> new JFrameVisualizarImagenes(rutaImagen, pPrincipal));
 		btnArchivo.setOpaque(false);
 		btnArchivo.setBackground(Color.white);
 		pArchivo.add(btnArchivo);
