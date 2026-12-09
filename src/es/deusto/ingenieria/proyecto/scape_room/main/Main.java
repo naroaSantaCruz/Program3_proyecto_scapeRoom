@@ -21,20 +21,7 @@ public class Main {
 
 	public static void main(String[] args) {
 		JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
-		//JDialogHistoria ventanaLore = new JDialogHistoria();
-		//JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
-		//JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
-		//JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
-		//JFrameEscritorio ventanaEscritorio = new JFrameEscritorio();
-		//JFramePantallaInicio ventanaInicio = new JFramePantallaInicio();
-		//JFrameChat ventanaChat = new JFrameChat();
-		//JFrameDocArmas documentoArmasSis = new JFrameDocArmas();
-		//JFrameDocArmasFj documentoArmasFj = new JFrameDocArmasFj();
-		//JFrameChat ventanaChat = new JFrameChat();
-		//JFrameDocArmas documentoArmasSis = new JFrameDocArmas();
-		//JFrameModeloExpediente modelo=new JFrameModeloExpediente();
-//		GestorBD gestorBD = new GestorBD();
-//		gestorBD.crearTablas();
+
 	}
 
 }

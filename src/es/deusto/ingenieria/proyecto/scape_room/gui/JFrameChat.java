@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -16,7 +17,10 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JLayeredPane;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
@@ -38,6 +42,13 @@ public class JFrameChat extends JFrame{
 	private JPanel panelConversacion;
 	private JScrollPane scrollConversacion;
 	
+	private JButton archivoCifrado;
+	private JPanel mensajeArchivo;
+	private JLayeredPane burbuja;
+	private JLabel burb;
+	private JPanel botonText;
+	private JLabel nombre;
+	
 	private JLabel fotoPerfil;
 	private JLabel fondoChat;
 	private JLabel informacionChat;
@@ -46,6 +57,7 @@ public class JFrameChat extends JFrame{
 	private JLabel chatBloqueado;
 	private JLabel textoPrev;
 	private JLabel textoPost;
+	private JLabel usuario;
 	
 	private String rutaFich = "documents/chat.csv";
 	
@@ -57,7 +69,17 @@ public class JFrameChat extends JFrame{
 	private Image imagenReEmoji = imagenOriEmoji.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
 	private ImageIcon imagenEmoji = new ImageIcon(imagenReEmoji);
 	
+	private ImageIcon imagenDocOri = new ImageIcon("images/chat_fjerda/google-docs.png");
+	private Image imagenReDoc = imagenDocOri.getImage().getScaledInstance(50, 66, Image.SCALE_SMOOTH);
+	private ImageIcon imagenDoc = new ImageIcon(imagenReDoc);
 	
+	private ImageIcon imagenDocSelOri = new ImageIcon("images/chat_fjerda/google-docsSel.png");
+	private Image imagenReDocSel = imagenDocSelOri.getImage().getScaledInstance(50, 66, Image.SCALE_SMOOTH);
+	private ImageIcon imagenDocSel = new ImageIcon(imagenReDocSel);
+	
+	private ImageIcon imagenBOri = new ImageIcon("images/chat_fjerda/burbujaKorp.png");
+	private Image imagenReB = imagenBOri.getImage().getScaledInstance(340, 90, Image.SCALE_SMOOTH);
+	private ImageIcon imagenB = new ImageIcon(imagenReB);
 	
 
 	public JFrameChat() {
@@ -180,6 +202,7 @@ public class JFrameChat extends JFrame{
 		}
 		
 		//añadir mensaje con archivo con clave
+		panelConversacion.add(añadirMensajeDoc());
 		
 		textoPost = new JLabel("--------------------------- chat bloqueado ---------------------------");
 		textoPost.setForeground(Color.WHITE);
@@ -232,6 +255,110 @@ public class JFrameChat extends JFrame{
 		
 		this.setVisible(true);
 	}
+	
+	public JPanel añadirMensajeDoc() {
+		//panel rectangular para meter en el Box Layout
+		mensajeArchivo = new JPanel(new BorderLayout());
+		mensajeArchivo.setOpaque(false);
+		
+			//Usuario que sale debajo de la burbuja del mensaje
+		usuario = new JLabel("GhostKorp_Fj");
+		usuario.setOpaque(false);
+		usuario.setFont(new Font("Monospaced", Font.BOLD, 13));
+		usuario.setForeground(Color.LIGHT_GRAY);
+			
+			//Layered pane (ayuda por copilot) para poder poner la foto de la burbuja y la imagen superpuestas
+		burbuja = new JLayeredPane();
+		
+			//Foto de la burbuja naranja del mensaje. Set bounds para dejar espacio en los margenes.
+		burb = new JLabel(imagenB);
+		burb.setBounds(40, 0, imagenB.getIconWidth(), imagenB.getIconHeight());
+		
+			//Boton con foto del doc
+		archivoCifrado = new JButton();
+		archivoCifrado.setBounds(60,15,50,66);
+		archivoCifrado.setIcon(imagenDoc);
+		archivoCifrado.setOpaque(false);
+		archivoCifrado.setFocusPainted(false);
+		archivoCifrado.setBorderPainted(false);
+		archivoCifrado.setContentAreaFilled(false);
+		archivoCifrado.setOpaque(false);
+		
+		archivoCifrado.addMouseListener(new MouseAdapter() {
+
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				archivoCifrado.setIcon(imagenDocSel);
+			}
+
+			@Override
+			public void mouseExited(MouseEvent e) {
+				archivoCifrado.setIcon(imagenDoc);
+			}
+		});
+		
+		archivoCifrado.addActionListener(e -> contraseñaArchivo());
+		
+			//Nombre del documento. Se coloca detras del boton.
+		nombre = new JLabel("Registro_armas_SIS.doc");
+		nombre.setForeground(Color.BLACK);
+		nombre.setFont(new Font("Verdana", Font.BOLD, 14));
+		nombre.setBorder(new EmptyBorder(0,10,0,0));
+		
+			//Panel con texto y boton
+		botonText = new JPanel(new BorderLayout());
+		botonText.add(archivoCifrado, BorderLayout.WEST);
+		botonText.add(nombre, BorderLayout.CENTER);
+		botonText.setOpaque(false);
+		botonText.setBounds(60, 15, 360, 66);
+		
+			//la burbuja es el layered (por si acaso se me olvida)
+		burbuja.setPreferredSize(
+		    new Dimension(imagenB.getIconWidth(), imagenB.getIconHeight())
+		);
+		
+			//se añade la foto de la burbuja primero (0) y encima (1) el panel con el doc y su nombre.
+		burbuja.add(burb, Integer.valueOf(0));
+		burbuja.add(botonText, Integer.valueOf(1));
+		burbuja.setOpaque(false);
+		burbuja.setBorder(new EmptyBorder(0,40,0,40));
+		
+		usuario.setHorizontalAlignment(SwingConstants.LEFT);
+		usuario.setBorder(new EmptyBorder(0,40,2,0));
+		
+		
+		mensajeArchivo.add(burbuja, BorderLayout.CENTER);
+		mensajeArchivo.add(usuario, BorderLayout.SOUTH);
+		
+		return mensajeArchivo;
+	}
+	
+	public void contraseñaArchivo() {
+		JPasswordField contrasena = new JPasswordField();
+		contrasena.setPreferredSize(new Dimension(200,30));
+		
+		JLabel labelContra = new JLabel("Contraseña:");
+		JPanel panelContra = new JPanel();
+		panelContra.add(labelContra);
+		panelContra.add(contrasena);
+		panelContra.setPreferredSize(new Dimension(300,50));
+		
+		while ( true ) {
+			contrasena.setText("");
+			int respuesta = JOptionPane.showConfirmDialog(
+                    chat, panelContra, "Acceso ENCRIPTADO",
+                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+	
+        	String contraIntroducida = String.valueOf(contrasena.getPassword());
+            if ( contraIntroducida.equals("MG9") ) {
+            	new JFrameDocConseguido("DOC_ARMAS_SIS");
+				return;
+            } else {
+            	JOptionPane.showMessageDialog(chat,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
+            }
+		}
+	}
+	
 	public static void main(String[] args) {
 		JFrameChat chat = new JFrameChat();
 	}
