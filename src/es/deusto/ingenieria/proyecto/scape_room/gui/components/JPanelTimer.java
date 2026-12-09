@@ -19,21 +19,21 @@ public class JPanelTimer extends JPanel{
 	private JLabel labelTimer;
 	private HiloTimer hiloTimer;
 	private final int TIEMPO_INICIO; //en minutos
+	private int horas;
 	private int minutos;
-	private int segundos;
 	private Partida partida;
 	
 	public JPanelTimer(Partida partida) {
 		this.partida = partida;
 		//TODO arreglar las unidades
 		TIEMPO_INICIO = partida.getTiempoTotal()-partida.getTiempoJugado();
-		minutos = TIEMPO_INICIO/60;
-		segundos = TIEMPO_INICIO%60;
+		horas = TIEMPO_INICIO/60;
+		minutos = TIEMPO_INICIO%60;
 		
 		//Codigo extraido de una fuente externa (IA): ------------------
 		//Fuente: Copilot
 		//Código no modificado
-		String tiempo = String.format("%02d:%02d", minutos, segundos);
+		String tiempo = String.format("%02d:%02d", horas, minutos);
 		
 		//---------------------------------------------------------------
 		
@@ -61,18 +61,15 @@ public class JPanelTimer extends JPanel{
 	
 	public void pausarReanudar() {
 		if(hiloTimer.isPausado()) {
-			System.out.println("Reanudar");
 			hiloTimer.reanudar();
 		}
 		else {
-			System.out.println("Pausar");
 			hiloTimer.pausar();
 		}
 	}
 		
 	public void terminarHilo() {
 		if (hiloTimer != null && hiloTimer.isAlive()) {
-			System.out.println("Terminar hilo");
 			hiloTimer.interrupt();
 		}
 	}
@@ -96,13 +93,13 @@ public class JPanelTimer extends JPanel{
 					}
 				}
 				
-				int minutos = i/60;
-				int segundos = i%60;
+				int horas = i/60;
+				int minutos = i%60;
 				
 				//Codigo extraido de una fuente externa (IA): ------------------
 				//Fuente: Copilot
 				//Código no modificado
-				String tiempo = String.format("%02d:%02d", minutos, segundos);
+				String tiempo = String.format("%02d:%02d", horas, minutos);
 				
 				//---------------------------------------------------------------
 				
