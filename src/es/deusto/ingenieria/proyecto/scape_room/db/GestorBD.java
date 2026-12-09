@@ -99,30 +99,47 @@ public class GestorBD {
 		
 	}*/
 	
-	public int crearPartida(String nombreJugador, String dificultad,
-			int tiempoTotal, boolean saltarIntro) {
-
-		int idPartida = -1;
-
+	public void insertarCripticos() {
 		
+	}
+	
+
+	public int crearPartida(int tiempoTotal, Dificultad dificultad, int tiempoJugado, boolean completada, String nombreJugador,
+			LocalDateTime fechaInicio, boolean saltarIntro, TipoFinal tipoFinal,
+			int idCriptico, int idPartida,Pendrive pendrive) {
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
 			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
 			pstmt.execute();
 			pstmt.close();
 			
-			String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
-			pstmt=con.prepareStatement(sqlCriptico);
-			ResultSet rs=pstmt.executeQuery();
+			String sqlPartida="INSERT INTO PARTIDA (ID_PD, ID_CR, TIEMPO_TOTAL, DIFICULTAD, TIEMPO_JUGADO,COMPLETADA, "
+					+ "NOMBRE_JUGADOR, FECHA_INICIO, SALTAR_INTRO, TIPO_FINAL) VALUES (?, ?, ?, ?, 0, 0, ?, ?, ?, ?)";
 			
-			if(!rs.next()) {
-				System.err.println("\n* No hay crípticos en la tabla CRIPTICO");
+			pstmt=con.prepareStatement(sqlPartida);
+			pstmt.setInt(1, idPartida);
+			pstmt.setInt(2, idCriptico);
+			pstmt.setInt(3, tiempoTotal);
+			pstmt.setString(4, dificultad.name());
+			pstmt.setString(7,nombreJugador);
+			pstmt.setString(8, fechaInicio.toString());
+			pstmt.setBoolean(9, saltarIntro);
+			pstmt.setString(10,tipoFinal.name());
+			
+			int filas=pstmt.executeUpdate();
+			pstmt.close();
+			
+			//REVISAR ID PARTIDA
+			if (filas==1) {
+				pstmt = con.prepareStatement("SELECT last_insert_rowid()");//Se recupera el id que la BBDD le ha asignado a la partida
+				ResultSet rs = pstmt.executeQuery();
+				rs.next();
+				idPartida = rs.getInt(1);
 				rs.close();
 				pstmt.close();
-				return -1;
+				System.out.format("\n - Partida creada: %s");
+			} else {
+				System.out.format("\n - No se ha creado la partida: %s");
 			}
-			int idCr = rs.getInt("ID_CR"); //lee el valor de la columna ID_CR de la fila actual y lo guarda en idCr.
-			rs.close();
-			pstmt.close();
 			
 
 		} catch (Exception ex) {
@@ -132,6 +149,24 @@ public class GestorBD {
 
 		return idPartida;
 	}
+	
+	
+	/*String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
+	pstmt=con.prepareStatement(sqlCriptico);
+	ResultSet rs=pstmt.executeQuery();
+	
+	if(!rs.next()) {
+		System.err.println("\n* No hay crípticos en la tabla CRIPTICO");
+		rs.close();
+		pstmt.close();
+		return -1;
+	}
+	int idCr = rs.getInt("ID_CR"); //lee el valor de la columna ID_CR de la fila actual y lo guarda en idCr.
+	rs.close();
+	pstmt.close();
+	
+	*/
+
 	
 	public ArrayList<Partida> cargarPartida(boolean terminada) {
 		String sentencia = "SELECT * FROM PARTIDA WHERE COMPLETADA == ?";
@@ -181,5 +216,11 @@ public class GestorBD {
 		
 		return partidas;
 	}
+	
+	
+	
+	public void guardarPartida(Partida partida) {
+		
+	};
 
 }

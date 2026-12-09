@@ -26,7 +26,7 @@ public class JFrameTerminal extends JFrame{
 	private static final Color texto=new Color(0, 255, 70);
 	private static final Font fuente=new Font("Consolas", Font.PLAIN, 15);
 	
-	private static final String[] COMANDOS = { "help", "cl", "ls", "ls -a", "cd", "pwd", "cat", "chmod +r"}; //"cp" 
+	private static final String[] COMANDOS = { "help", "cl", "ls", "ls -a", "cd", "pwd", "cat", "chmod +r"}; 
 	
 	private static final String[][] AYUDA = {
 			{ "help", "muestra esta ayuda" },
@@ -37,7 +37,6 @@ public class JFrameTerminal extends JFrame{
 			{ "pwd", "muestra en qué carpeta estás" },
 			{ "cat <archivo>", "muestra el contenido de un archivo" },
 			{ "chmod +r <archivo>", "da permiso de lectura a un archivo" },
-			//{ "cp <origen> <destino>", "copia un archivo" }
 	};
 	
 	private JTextArea salida;
@@ -133,7 +132,7 @@ public class JFrameTerminal extends JFrame{
 		String[] partes = comando.split(" ");  // parte el texto por los espacios
 		String orden = partes[0];
 		
-		
+		// TODO: aquí irán los comandos que llevan a conseguir el fichero
 		if (comando.equals("help")) {
 			mostrarAyuda();
 			
@@ -196,7 +195,8 @@ public class JFrameTerminal extends JFrame{
 			}else if(partes[1].equalsIgnoreCase("expediente") && permiso==true) {
 				this.setVisible(false);
 				JOptionPane.showMessageDialog(JFrameTerminal.this, "¡Fichero conseguido!");
-				new JFrameModeloExpediente(Expediente.directorSis()); 
+				new JFrameModeloExpediente(Expediente.directorSis());
+				
 				//crear en el escritorio un acceso para poder abrirlo más veces
 			}
 			else{salida.append("TEXTO\n");} //RELLENAR
@@ -211,10 +211,7 @@ public class JFrameTerminal extends JFrame{
 			}
 		}
 		
-		//else if(cp -->copiar al pendrive?)
 		
-		
-		// TODO: aquí irán los comandos que llevan a conseguir el fichero
 		else {
 			salida.append("Comando no encontrado: " + comando + "\n");
 			salida.append("Escribe 'help' para ver los comandos disponibles.\n\n");
@@ -246,7 +243,7 @@ public class JFrameTerminal extends JFrame{
 		this.setTitle("Terminal");
 		this.setSize(700, 450);
 		this.setLocationRelativeTo(null);
-		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // no EXIT_ON_CLOSE, o cierra todo el juego
+		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); 
 		this.setVisible(true);
 		this.setResizable(false);
 		entrada.requestFocusInWindow(); //IA

@@ -21,7 +21,6 @@ public class JDialogStickyNote extends JDialog {
 	public JDialogStickyNote() {
 		this.setLayout(new BorderLayout());
 		this.setSize(275,250);
-		this.setAlwaysOnTop(true);
 		this.setResizable(false);
 		this.setModal(false);
 		this.setUndecorated(true);
