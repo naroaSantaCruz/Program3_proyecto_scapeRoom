@@ -7,6 +7,7 @@ import java.util.List;
 
 import es.deusto.ingenieria.proyecto.scape_room.domain.Criptico;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
+import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Pendrive;
 import es.deusto.ingenieria.proyecto.scape_room.domain.TipoFinal;
@@ -93,12 +94,15 @@ public class GestorBD {
 	
 	public void borrarDatosTablaCriptico() {
 		String sqlDeleteC = "DELETE FROM CRIPTICO;";
+		//Para que se eliminen los indices y empiecen otra vez en 1
+		 String sqlReset = "DELETE FROM sqlite_sequence WHERE name='CRIPTICO';";
 		
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-			     PreparedStatement pStmt1 = con.prepareStatement(sqlDeleteC)) {
-		        if (!pStmt1.execute()) {
-		        	System.out.println("Se han borrado los datos de la tabla CRIPTICO de forma correcta");
-		        }
+			     PreparedStatement pStmt1 = con.prepareStatement(sqlDeleteC); 
+				PreparedStatement pStmt2 = con.prepareStatement(sqlReset)){
+			pStmt1.execute();
+			pStmt2.execute();
+		       System.out.println("Se han borrado los datos de la tabla CRIPTICO de forma correcta");
 			} catch (Exception ex) {
 				System.err.println(String.format("Error al borrar los datos: %s", ex.getMessage()));
 			}
@@ -288,6 +292,50 @@ public class GestorBD {
 	
 	*/
 
+	public int crearPendrive(EstadoDocumento doc_armas_sis, EstadoDocumento doc_armas_fj, EstadoDocumento doc_asesinatos,
+			EstadoDocumento doc_corruptos, EstadoDocumento doc_expediente_jefe) {
+		
+		int idPendrive = -1;
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
+			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
+			pstmt.execute();
+			pstmt.close();
+			
+			String sqlPartida="INSERT INTO PENDRIVE (DOC_ARMAS_SIS, DOC_ARMAS_FJ, DOC_ASESINATOS, DOC_CORRUPTOS, DOC_EXPEDIENTE_JEFE)"
+					+ " VALUES (?, ?, ?, ?, ?)";
+			
+			pstmt=con.prepareStatement(sqlPartida);
+			pstmt.setString(1, doc_armas_sis.toString());
+			pstmt.setString(2,doc_armas_fj.toString());
+			pstmt.setString(3, doc_asesinatos.toString());
+			pstmt.setString(4, doc_corruptos.toString());
+			pstmt.setString(5, doc_expediente_jefe.toString());
+			
+			int filas=pstmt.executeUpdate();
+			pstmt.close();
+			
+			//REVISAR ID PARTIDA
+			if (filas==1) {
+				pstmt = con.prepareStatement("SELECT last_insert_rowid()");//Se recupera el id que la BBDD le ha asignado a la partida
+				ResultSet rs = pstmt.executeQuery();
+				rs.next();
+				idPendrive= rs.getInt(1);
+				rs.close();
+				pstmt.close();
+				System.out.format("\n - Pendrive creada con ID: %s",idPendrive);
+			} else {
+				System.out.format("\n - No se ha creado la pendrive");
+			}
+			
+
+		} catch (Exception ex) {
+			System.err.format("\n* Error al crear la perndrive: %s", ex.getMessage());
+			ex.printStackTrace();
+		}
+
+		return idPendrive;
+	}
 	
 	public ArrayList<Partida> cargarPartida(boolean terminada) {
 		String sentencia = "SELECT * FROM PARTIDA WHERE COMPLETADA == ?";
@@ -403,6 +451,26 @@ public class GestorBD {
 	    }
 				
 		
-	};
+	}
+	//CODIGO DE LA IA (ES PARA PRUEBAS)
+	public void borrarPartidasYPendrives() {
+	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	         Statement stmt = con.createStatement()) {
+
+	        stmt.execute("PRAGMA foreign_keys = ON");
+
+	        stmt.executeUpdate("DELETE FROM PARTIDA");
+	        stmt.executeUpdate("DELETE FROM PENDRIVE");
+
+	        stmt.executeUpdate("DELETE FROM sqlite_sequence WHERE name='PARTIDA'");
+	        stmt.executeUpdate("DELETE FROM sqlite_sequence WHERE name='PENDRIVE'");
+
+	        System.out.println("Se han borrado las partidas y los pendrives");
+
+	    } catch (SQLException e) {
+	        System.err.println("Error al borrar datos: " + e.getMessage());
+	    }
+	}
+	
 
 }

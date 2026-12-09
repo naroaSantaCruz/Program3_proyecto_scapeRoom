@@ -1,8 +1,10 @@
 package es.deusto.ingenieria.proyecto.scape_room.domain;
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -10,6 +12,8 @@ import java.util.Scanner;
 
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
+
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
 
 
 public class Partida {
@@ -43,13 +47,17 @@ public class Partida {
 		this.tiempoJugado = 0;
 		this.fechaInicio = LocalDateTime.now();
 		this.completada = false;
-		this.pendrive = new Pendrive(null, null, null, null, null);
+		this.tipoFinal = TipoFinal.EN_CURSO;
+		this.pendrive = new Pendrive();
 		//llamar a crear la partida y que te devuelva el id
 		//asignar el id
-		
-		//llamar a funcion crear partida de la BD
-		//llamas al constructor del pendrive (clase)
-		//elegir criptico aleatorio de la BD (comentarle a Goiz que si hace una clase 'criptico' puede hacer una funcion 'elegir aleatorio')
+		//this.idCriptico = this.idCripticoRandom();
+		this.idCriptico = 1;
+		System.out.println("ID_CR = " + idCriptico);
+		System.out.println("ID_PD = " + pendrive.getIdPendrive());
+		this.idPartida = new GestorBD().crearPartida(tiempoTotal, dificultad, nombreJugador, 
+				fechaInicio, saltarIntro, tipoFinal, idCriptico, pendrive.getIdPendrive());
+				
 		
 	}
 	
@@ -149,6 +157,21 @@ public class Partida {
 		this.pendrive = pendrive;
 	}
 	
+	private int idCripticoRandom() {
+		int numCriptico = 0;
+		try(BufferedReader reader = new BufferedReader(new FileReader("documents/cripticos.csv"))){
+			while (reader.readLine()!=null) {
+				numCriptico ++;
+			}
+		}catch(IOException e) {
+			System.err.println("Error: no se a podido abrir el fichero de los crípticos");
+		}
+	
+		int idCriptico = ((int) Math.random()*numCriptico+1);
+		
+		
+		return idCriptico;
+	}
 	
 }
 

@@ -9,7 +9,7 @@ import javax.swing.ImageIcon;
 //Código modificado para adaptarse a los valores requeridos
 
 public enum TipoFinal {
-	SIS,FJERDA,CARCEL,MUERTE,FUGA;
+	SIS,FJERDA,CARCEL,MUERTE,FUGA,EN_CURSO;
 
 	
 	public ImageIcon getIcon() {
