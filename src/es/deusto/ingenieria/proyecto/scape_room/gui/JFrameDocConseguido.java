@@ -121,7 +121,7 @@ public class JFrameDocConseguido extends JFrame{
 	
 	
 	public static void main(String[] args) {
-		JFrameDocConseguido docConseguido = new JFrameDocConseguido("DOC_EXPEDIENTE_JEFE");
+		JFrameDocConseguido docConseguido = new JFrameDocConseguido("DOC_ASESINATOS");
 	}
 
 }
