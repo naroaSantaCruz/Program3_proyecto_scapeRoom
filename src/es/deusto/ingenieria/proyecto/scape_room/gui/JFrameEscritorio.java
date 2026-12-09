@@ -57,8 +57,10 @@ public class JFrameEscritorio extends JFrame{
 		private JButton bInicio;
 		private JTextField barraBusqueda;
 		private JPanel panelPendrive;
+		private JPanel pOpcionesPendrive;
 		private JLabel lblPendrive;
 		private JButton bPendrive;
+		private JButton bPenDocs;
 		private JButton bFlecha;
 		private JLabel reloj;
 		private Timer timer;
@@ -90,6 +92,7 @@ public class JFrameEscritorio extends JFrame{
 		
 	
 	public JFrameEscritorio(Partida partida) {
+		this.setUndecorated(true);
 		this.partida = partida;
 		crearFondo();
 		crearBarraAbajo();
@@ -287,12 +290,20 @@ public class JFrameEscritorio extends JFrame{
 	    lblPendrive = new JLabel(" Pendrive", new ImageIcon(imPendrive), SwingConstants.LEFT);
 	    lblPendrive.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
+	    pOpcionesPendrive=new JPanel(new GridLayout(2,1));
+	    
 	    bPendrive = new JBotonInicio("Extraer pendrive");
-	    bPendrive.setVisible(false); // aparece al pulsar el pendrive
+	    pOpcionesPendrive.setVisible(false); 
+	    
 	    //TODO añadir boton para que salga un JPanel para añadir los documentos
+	    bPenDocs=new JBotonInicio("Añadir archivos");
+	    
 
 	    panelPendrive.add(lblPendrive, BorderLayout.NORTH);
-	    panelPendrive.add(bPendrive, BorderLayout.CENTER);
+	    pOpcionesPendrive.add(bPendrive);
+	    pOpcionesPendrive.add(bPenDocs);
+	    panelPendrive.add(pOpcionesPendrive, BorderLayout.CENTER);
+	    
 
 	    imagenFondo.add(panelPendrive, 0);
 	}
@@ -406,6 +417,9 @@ public class JFrameEscritorio extends JFrame{
 		bFlecha.addActionListener(e -> {
 		    if (panelPendrive.isVisible()) {
 		        panelPendrive.setVisible(false);
+		        if(pOpcionesPendrive.isVisible()) {
+		        	pOpcionesPendrive.setVisible(false);
+		        }
 		    } else {
 		        panelPendrive.setBounds(imagenFondo.getWidth() - 220, imagenFondo.getHeight() - 90, 200, 80);
 		        panelPendrive.setVisible(true);
@@ -416,9 +430,13 @@ public class JFrameEscritorio extends JFrame{
 		lblPendrive.addMouseListener(new MouseAdapter() {
 		    @Override
 		    public void mouseClicked(MouseEvent e) {
-		        bPendrive.setVisible(true);
+		    	if(!pOpcionesPendrive.isVisible()) {
+		        pOpcionesPendrive.setVisible(true);
 		        panelPendrive.revalidate();
-		        //TODO falta algo para añadir documentos
+		        }else {
+		        	pOpcionesPendrive.setVisible(false);
+		        }
+		        
 		    }
 		});
 
@@ -435,6 +453,12 @@ public class JFrameEscritorio extends JFrame{
  
 		    panelPendrive.revalidate();
 		    panelPendrive.repaint();
+
+		});
+		
+		bPenDocs.addActionListener(e -> {
+			System.out.println("Panel añadir docs");
+			//TODO new JFrame....
 
 		});
 		
@@ -656,12 +680,10 @@ public class JFrameEscritorio extends JFrame{
 		this.add(panelPrincipal);
 		
 		this.setTitle("Escritorio");
-		this.setUndecorated(true); //para quitar a barra de título
 		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		this.setLocationRelativeTo(null);
 		this.setResizable(false);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		this.setVisible(true);
 	}
 	
 }
