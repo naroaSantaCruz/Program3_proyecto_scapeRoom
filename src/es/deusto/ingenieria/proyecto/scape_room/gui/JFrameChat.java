@@ -1,5 +1,6 @@
 package es.deusto.ingenieria.proyecto.scape_room.gui;
 
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
