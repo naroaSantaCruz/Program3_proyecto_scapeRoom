@@ -96,6 +96,8 @@ public class JFrameExploradorArchivos extends JFrame {
 		scrollPane.setPreferredSize(new Dimension(250,600));
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		scrollPane.setBorder(BorderFactory.createEmptyBorder(5, 15, 0, 0));
+		scrollPane.setBackground(Color.WHITE);
 		pIzquierda.add(scrollPane,BorderLayout.CENTER);
 		
 		this.setVisible(true);
@@ -173,7 +175,7 @@ public class JFrameExploradorArchivos extends JFrame {
 						this.setIcon(imagenEscalada("images/explorador_archivos/carpeta.png",dimensionImagenPeque));
 					} else if ( nombreNodo.equals("Escritorio") ) {
 						this.setIcon(imagenEscalada("images/explorador_archivos/escritorio (1).png",dimensionImagenPeque));
-					} else if ( nombreNodo.equals("Papelera") ) {
+					} else if ( nombreNodo.toLowerCase().contains("papelera") ) {
 						this.setIcon(imagenEscalada("images/explorador_archivos/papelera-de-reciclaje.png",dimensionImagenPeque));
 					} else if ( nombreNodo.equals("Imágenes") ) {
 						this.setIcon(imagenEscalada("images/explorador_archivos/imagen.png",dimensionImagenPeque));
@@ -215,7 +217,7 @@ public class JFrameExploradorArchivos extends JFrame {
 		mapaTree.put("Escritorio", Arrays.asList("Papelera","Chat","Terminal"));
 		mapaTree.put("Documentos", Arrays.asList("Doc1","Doc2","Doc3","Doc4"));
 		mapaTree.put("Imágenes", Arrays.asList("9.png","G.png","M.png"));
-		mapaTree.put("Papelera", Arrays.asList("familia_fjerda.jpg"));
+		mapaTree.put("Papelera de reciclaje", Arrays.asList("familia_fjerda.jpg"));
 		mapaTree.put("Facturas", Arrays.asList());
 		mapaTree.put("Asesinatos", Arrays.asList());
 		return mapaTree;
@@ -308,13 +310,13 @@ public class JFrameExploradorArchivos extends JFrame {
 			}
 		});
 		
-		JButton btnPapelera = new JButton("Papelera");
+		JButton btnPapelera = new JButton("Papelera de reciclaje");
 		establecerIcono(btnPapelera, true);
 		settingsBtn(btnPapelera);
 		btnPapelera.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				generarPaneles("Papelera", pCentro);
+				generarPaneles("Papelera de reciclaje", pCentro);
 			}
 		});
 		
@@ -497,7 +499,7 @@ public class JFrameExploradorArchivos extends JFrame {
 			icono = imagenEscalada("images/explorador_archivos/carpeta.png",tamano);
 		} else if ( nombre.equals("Escritorio") ) {
 			icono = imagenEscalada("images/explorador_archivos/escritorio (1).png",tamano);
-		} else if ( nombre.equals("Papelera") ) {
+		} else if ( nombre.toLowerCase().contains("papelera") ) {
 			icono = imagenEscalada("images/explorador_archivos/papelera-de-reciclaje.png",tamano);
 		} else if ( nombre.equals("Imágenes") ) {
 			icono = imagenEscalada("images/explorador_archivos/imagen.png",tamano);
@@ -630,6 +632,7 @@ public class JFrameExploradorArchivos extends JFrame {
 			} else {
 				generarPaneles(nombre, pCentro);
 			}
+			return;
 		}
 		
 		switch (nombre) {

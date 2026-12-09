@@ -47,6 +47,10 @@ public class Partida {
 		//llamar a crear la partida y que te devuelva el id
 		//asignar el id
 		
+		//llamar a funcion crear partida de la BD
+		//llamas al constructor del pendrive (clase)
+		//elegir criptico aleatorio de la BD (comentarle a Goiz que si hace una clase 'criptico' puede hacer una funcion 'elegir aleatorio')
+		
 	}
 	
 	

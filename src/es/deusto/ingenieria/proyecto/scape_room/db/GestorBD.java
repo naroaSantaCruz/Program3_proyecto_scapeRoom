@@ -88,11 +88,25 @@ public class GestorBD {
 	}
 	
 	
+	/*public void crearPartida(String nombreJugador, String dificultad,
+			int tiempoTotal, boolean saltarIntro) {
+		
+		String sqlPrendrive="INSERT INTO PENDRIVE (DOC_ARMAS_SIS,DOC_ARMAS_FJ,DOC_ASESINATOS,DOC_CORRUPTOS,"
+				+ "DOC_EXPEDIENTE_JEFE) VALUES(?,?,?,?,?)";
+		String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
+		String sqlPartida="INSERT INTO PARTIDA (ID_PD, ID_CR, TIEMPO_TOTAL, DIFICULTAD, TIEMPO_JUGADO,COMPLETADA, "
+				+ "NOMBRE_JUGADOR, FECHA_INICIO, SALTAR_INTRO, TIPO_FINAL) VALUES (?, ?, ?, ?, 0, 0, ?, ?, ?, ?)";
+		
+	}*/
+	
+	public void insertarCripticos() {
+		
+	}
+	
+
 	public int crearPartida(int tiempoTotal, Dificultad dificultad, int tiempoJugado, boolean completada, String nombreJugador,
 			LocalDateTime fechaInicio, boolean saltarIntro, TipoFinal tipoFinal,
-			int idCriptico, int idPartida,Pendrive pendrive) { 
-
-		
+			int idCriptico, int idPartida,Pendrive pendrive) {
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
 			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
 			pstmt.execute();
