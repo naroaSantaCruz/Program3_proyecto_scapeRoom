@@ -194,9 +194,8 @@ public class JFrameTerminal extends JFrame{
 				salida.append("Permiso denegado\n");
 			}else if(partes[1].equalsIgnoreCase("expediente") && permiso==true) {
 				this.setVisible(false);
-				JOptionPane.showMessageDialog(JFrameTerminal.this, "¡Fichero conseguido!");
 				new JFrameDocConseguido("DOC_EXPEDIENTE_JEFE");
-				new JFrameModeloExpediente(Expediente.directorSis());
+				//new JFrameModeloExpediente(Expediente.directorSis()); NAIA LO HACE EN DOC_CONSEGUIDO
 				
 				//crear en el escritorio un acceso para poder abrirlo más veces
 			}
