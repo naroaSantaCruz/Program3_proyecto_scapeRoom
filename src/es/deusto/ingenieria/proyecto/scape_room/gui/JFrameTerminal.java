@@ -195,6 +195,7 @@ public class JFrameTerminal extends JFrame{
 			}else if(partes[1].equalsIgnoreCase("expediente") && permiso==true) {
 				this.setVisible(false);
 				JOptionPane.showMessageDialog(JFrameTerminal.this, "¡Fichero conseguido!");
+				new JFrameDocConseguido("DOC_EXPEDIENTE_JEFE");
 				new JFrameModeloExpediente(Expediente.directorSis());
 				
 				//crear en el escritorio un acceso para poder abrirlo más veces
