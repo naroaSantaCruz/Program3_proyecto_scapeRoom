@@ -3,14 +3,18 @@ package es.deusto.ingenieria.proyecto.scape_room.db;
 import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 
-
+import es.deusto.ingenieria.proyecto.scape_room.domain.Criptico;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
+import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Pendrive;
 import es.deusto.ingenieria.proyecto.scape_room.domain.TipoFinal;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -21,6 +25,7 @@ public class GestorBD {
 	
 	protected static final String DATABASE_FILE = "resources/db/escapeRoom.db";
 	protected static final String CONNECTION_STRING = "jdbc:sqlite:" + DATABASE_FILE;
+	protected static final String CSV_CRIPTICOS = "documents/cripticos.csv";
 
 	public void crearTablas() {
 		try {
@@ -87,10 +92,139 @@ public class GestorBD {
 		
 	}
 	
-	public void insertarCripticos() {
+	public void borrarDatosTablaCriptico() {
+		String sqlDeleteC = "DELETE FROM CRIPTICO;";
+		//Para que se eliminen los indices y empiecen otra vez en 1
+		 String sqlReset = "DELETE FROM sqlite_sequence WHERE name='CRIPTICO';";
 		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+			     PreparedStatement pStmt1 = con.prepareStatement(sqlDeleteC); 
+				PreparedStatement pStmt2 = con.prepareStatement(sqlReset)){
+			pStmt1.execute();
+			pStmt2.execute();
+		       System.out.println("Se han borrado los datos de la tabla CRIPTICO de forma correcta");
+			} catch (Exception ex) {
+				System.err.println(String.format("Error al borrar los datos: %s", ex.getMessage()));
+			}
 	}
 	
+	/**
+	 * Recupera de la tabla CRIPTICO un criptico a partir de su nombre. 
+	 */
+	public Criptico getCripticoBySolucion(String solucion) {
+		Criptico c = null;
+		String sql = "SELECT * FROM CRIPTICO WHERE solucion = ? LIMIT 1";
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+		     PreparedStatement pStmt = con.prepareStatement(sql)) {			
+			
+			pStmt.setString(1, solucion);
+			
+			ResultSet rs = pStmt.executeQuery();			
+
+			if (rs.next()) {
+				c = new Criptico(rs.getInt("ID_CR"), 
+						rs.getString("FRASE"), 
+						rs.getString("SOLUCION"),
+						rs.getString("DEFINICION"),
+						rs.getString("INDICADOR"),
+						rs.getString("RELLENO"),
+						rs.getInt("LETRAS"));
+			}
+			
+			rs.close();
+			
+			System.out.println((String.format("Se ha recuperado el criptico %s", c)));			
+		} catch (Exception ex) {
+			System.err.println((String.format("Error recuperar el criptico con solución %s: %s", solucion, ex.getMessage())));						
+		}		
+		
+		return c;
+	}
+	
+	public void insertarCripticos(Criptico... cripticos) {
+		String sql = "INSERT INTO CRIPTICO (frase, solucion, definicion, indicador, relleno, letras) VALUES (?, ?, ?, ?, ?, ?);";
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				 PreparedStatement pStmt = con.prepareStatement(sql)) {
+			
+				for ( Criptico c: cripticos ) {
+					pStmt.setString(1, c.getFrase());
+					pStmt.setString(2, c.getSolucion());
+					pStmt.setString(3, c.getDefinicion());
+					pStmt.setString(4, c.getIndicadores());
+					pStmt.setString(5, c.getRellenos());
+					pStmt.setInt(6, c.getNumLetras());
+					
+					if (pStmt.executeUpdate() != 1) {
+						System.err.println(String.format("No se ha insertado el Personaje: %s", c));
+					} else {
+						//IMPORTANTE: El valor del ID del personaje se establece automáticamente al
+						//insertarlo en la BBDD. Por lo tanto, después de insertar un personaje, 
+						//se recupera de la BBDD para establecer el campo ID en el objeto que está
+						//en memoria.
+						c.setId(this.getCripticoBySolucion(c.getSolucion()).getId());
+						System.out.println(String.format("Se ha insertado el criptico: %s", c));
+						// TODO HACERLO DE ESTA FORMA O USAR "SELECT last_insert_rowid()"
+					}
+				}
+				
+				System.out.println(String.format("%d cripticos insertados en la BBDD", cripticos.length));
+			} catch (Exception ex) {
+				System.err.println(String.format("Error al insertar cripticos: %s", ex.getMessage()));
+			}
+	}
+	
+	private List<Criptico> loadCSVCripticos() {
+		List<Criptico> cripticos = new ArrayList<>();
+		
+		try (BufferedReader in = new BufferedReader(new FileReader(CSV_CRIPTICOS))) {
+			String linea = null;
+			Criptico c = null;
+			
+			while ((linea = in.readLine()) != null) {
+				c = Criptico.parseCSV(linea);
+				
+				if (c != null) {
+					cripticos.add(c);
+				}
+			}			
+			
+		} catch (Exception ex) {
+			System.err.println(String.format("Error leyendo criptico del CSV: %s", ex.getMessage()));
+		}
+		
+		return cripticos;
+	}
+	
+	private int contarCripticos() {
+	    String sql = "SELECT COUNT(*) FROM CRIPTICO;";
+	    
+	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	         PreparedStatement Pstmt = con.prepareStatement(sql)) {
+	    	
+	    	ResultSet rs = Pstmt.executeQuery();
+	    	
+	    	int total = 0;
+	        if (rs.next()) {
+	            total = rs.getInt(1);
+	        }
+	        
+	        rs.close();
+	        return total;
+	        
+	    } catch (SQLException e) {
+	        System.err.println("Error al contar crípticos: " + e.getMessage());
+	    }
+	    return 0;
+	}
+	
+	public void inicializarTablaCriptico() {
+		if (contarCripticos() == 0) {
+	        List<Criptico> cripticos = this.loadCSVCripticos();
+	        this.insertarCripticos(cripticos.toArray(new Criptico[0]));
+	    }
+	}
 
 	public int crearPartida(int tiempoTotal, Dificultad dificultad, String nombreJugador,
 	        LocalDateTime fechaInicio, boolean saltarIntro, TipoFinal tipoFinal,
@@ -158,6 +292,50 @@ public class GestorBD {
 	
 	*/
 
+	public int crearPendrive(EstadoDocumento doc_armas_sis, EstadoDocumento doc_armas_fj, EstadoDocumento doc_asesinatos,
+			EstadoDocumento doc_corruptos, EstadoDocumento doc_expediente_jefe) {
+		
+		int idPendrive = -1;
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
+			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
+			pstmt.execute();
+			pstmt.close();
+			
+			String sqlPartida="INSERT INTO PENDRIVE (DOC_ARMAS_SIS, DOC_ARMAS_FJ, DOC_ASESINATOS, DOC_CORRUPTOS, DOC_EXPEDIENTE_JEFE)"
+					+ " VALUES (?, ?, ?, ?, ?)";
+			
+			pstmt=con.prepareStatement(sqlPartida);
+			pstmt.setString(1, doc_armas_sis.toString());
+			pstmt.setString(2,doc_armas_fj.toString());
+			pstmt.setString(3, doc_asesinatos.toString());
+			pstmt.setString(4, doc_corruptos.toString());
+			pstmt.setString(5, doc_expediente_jefe.toString());
+			
+			int filas=pstmt.executeUpdate();
+			pstmt.close();
+			
+			//REVISAR ID PARTIDA
+			if (filas==1) {
+				pstmt = con.prepareStatement("SELECT last_insert_rowid()");//Se recupera el id que la BBDD le ha asignado a la partida
+				ResultSet rs = pstmt.executeQuery();
+				rs.next();
+				idPendrive= rs.getInt(1);
+				rs.close();
+				pstmt.close();
+				System.out.format("\n - Pendrive creada con ID: %s",idPendrive);
+			} else {
+				System.out.format("\n - No se ha creado la pendrive");
+			}
+			
+
+		} catch (Exception ex) {
+			System.err.format("\n* Error al crear la perndrive: %s", ex.getMessage());
+			ex.printStackTrace();
+		}
+
+		return idPendrive;
+	}
 	
 	public ArrayList<Partida> cargarPartida(boolean terminada) {
 		String sentencia = "SELECT * FROM PARTIDA WHERE COMPLETADA == ?";
@@ -241,14 +419,14 @@ public class GestorBD {
 	                pstmt.setString(4, "SIN_FINAL");
 	            }
 	            
-	            //pstmt.setInt(5, partida.get); 
+	            pstmt.setInt(5, partida.getIdPartida()); 
 	            
 
 	            int filas = pstmt.executeUpdate();
 	            if (filas == 1) {
-	                System.out.format("\n - Partida con ID %d guardada correctamente.\n");//partida.getIdPartida())
+	                System.out.format("\n - Partida con ID %d guardada correctamente.\n",partida.getIdPartida());
 	            } else {
-	                System.out.format("\n - No se encontró ninguna partida con ID %d para guardar.\n");//partida.getIdPartida())
+	                System.out.format("\n - No se encontró ninguna partida con ID %d para guardar.\n", partida.getIdPartida() );
 	            }
 	        
 	        }
@@ -273,6 +451,26 @@ public class GestorBD {
 	    }
 				
 		
-	};
+	}
+	//CODIGO DE LA IA (ES PARA PRUEBAS)
+	public void borrarPartidasYPendrives() {
+	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	         Statement stmt = con.createStatement()) {
+
+	        stmt.execute("PRAGMA foreign_keys = ON");
+
+	        stmt.executeUpdate("DELETE FROM PARTIDA");
+	        stmt.executeUpdate("DELETE FROM PENDRIVE");
+
+	        stmt.executeUpdate("DELETE FROM sqlite_sequence WHERE name='PARTIDA'");
+	        stmt.executeUpdate("DELETE FROM sqlite_sequence WHERE name='PENDRIVE'");
+
+	        System.out.println("Se han borrado las partidas y los pendrives");
+
+	    } catch (SQLException e) {
+	        System.err.println("Error al borrar datos: " + e.getMessage());
+	    }
+	}
+	
 
 }

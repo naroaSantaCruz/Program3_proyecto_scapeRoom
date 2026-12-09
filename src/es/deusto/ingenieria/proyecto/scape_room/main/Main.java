@@ -22,6 +22,7 @@ public class Main {
 	public static void main(String[] args) {
 		JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
 
+
 	}
 
 }

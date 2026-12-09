@@ -28,6 +28,7 @@ import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.event.MouseInputListener;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonMenu;
@@ -153,26 +154,20 @@ public class JFrameMenuPrincipal extends JFrame{
 		bJugar.addMouseListener(new MouseAdapter(){
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				//Para prbar que funciona
-				//Hacer que se carguen de la base de datos
-				ArrayList<Partida> partidasPrueba = new ArrayList<Partida>();
-				partidasPrueba.add(new Partida("Naroa", false, Dificultad.MEDIA));
-				partidasPrueba.get(0).setTiempoJugado(20);
-				partidasPrueba.add(new Partida("Aitor", true, Dificultad.FACIL));
-				partidasPrueba.add(new Partida("Leire", false, Dificultad.DIFICIL));
-				partidasPrueba.add(new Partida("Unai", true, Dificultad.MEDIA));
+				ArrayList<Partida> partidas = new GestorBD().cargarPartida(false);
 				
-				JFrame jugar = new JFrameCrearCargarpartida(partidasPrueba);
+				JFrame jugar = new JFrameCrearCargarpartida(partidas);
 				JFrameMenuPrincipal.this.dispose();
 					
 			}
 		});
 		
 		bHistorialPartidas.addMouseListener(new MouseAdapter() {
-
+			
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				RanckingPartidas r = new RanckingPartidas();
+				ArrayList<Partida> partidas = new GestorBD().cargarPartida(true);
+				RanckingPartidas r = new RanckingPartidas(partidas);
 			}
 			
 		});

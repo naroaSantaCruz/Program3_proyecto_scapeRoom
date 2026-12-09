@@ -130,7 +130,18 @@ public class JFrameCrearCargarpartida extends JFrame{
 				JLabel fecha = new JLabel("Fecha de creación: "+partida.getFechaInicio().getYear()+"-"+partida.getFechaInicio().getMonth().getValue()
 										+"-"+partida.getFechaInicio().getDayOfMonth()+" / "+partida.getFechaInicio().getHour()+":"+partida.getFechaInicio().getMinute(), JLabel.CENTER);
 				JLabel nombre = new JLabel("Jugador: "+partida.getNombreJugador(), JLabel.CENTER);
-				JLabel tiempoJugado = new JLabel("Tiempo jugado: "+String.valueOf(partida.getTiempoJugado()), JLabel.CENTER);
+				
+				int horas = partida.getTiempoJugado()/3600;
+				int minutos = (partida.getTiempoJugado()%3600) / 60;
+				int segundos = partida.getTiempoJugado() % 60;
+				
+				//Codigo extraido de una fuente externa (IA): ------------------
+				//Fuente: Copilot
+				//Código no modificado
+				String tiempo = String.format("%02d:%02d:%02d", horas, minutos, segundos);
+				
+				//---------------------------------------------------------------
+				JLabel tiempoJugado = new JLabel("Tiempo jugado: "+tiempo, JLabel.CENTER);
 				
 				editarVisualizacionLabel(fecha);
 				editarVisualizacionLabel(nombre);
@@ -204,8 +215,15 @@ public class JFrameCrearCargarpartida extends JFrame{
 				
 			}
 			else {
-				if (i == 5) {
+				if (i == partidasEmpezadas.size()) {
 					crearPanelCrearPartida();
+				}
+				else {
+					JPanel panelPartida= new JPanel();
+					panelPartida.setOpaque(false);
+					panelPartidas[i] = (panelPartida);
+					
+					panelCentral.add(panelPartidas[i]);
 				}
 				
 			}

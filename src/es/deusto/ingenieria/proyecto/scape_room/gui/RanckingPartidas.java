@@ -34,8 +34,7 @@ public class RanckingPartidas extends JFrame{
 	private final Color COLOR_CABECERA = new Color(170,235,255);
 	private final Color COLOR_FONDO = new Color(43,104,157);
 	
-	public RanckingPartidas() {
-		this.partidas = generarPartidasEJemplo();
+	public RanckingPartidas(ArrayList<Partida> partidas) {
 		RanckingModeloDatos modelo = new RanckingModeloDatos(partidas);
 		tabla = new JTable(modelo);
 		DefaultTableCellRenderer headerRenderer = new DefaultTableCellRenderer() {
@@ -263,8 +262,5 @@ public class RanckingPartidas extends JFrame{
 		return partidas;
 	}
 
-	public static void main(String[] args) {
-		RanckingPartidas r = new RanckingPartidas();
-	}
 }
 

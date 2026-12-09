@@ -109,8 +109,12 @@ public class JFrameConfigCrearPartida extends JFrame{
 				JFrameConfigCrearPartida.this.dispose();
 				if (!partida.isSaltarIntro()) {
 					JDialogHistoria dialog = new JDialogHistoria();
+					JFramePantallaInicio pantallaInicio = new JFramePantallaInicio(partida);
 				}
-				JFramePantallaInicio pantallaInicio = new JFramePantallaInicio(partida);
+				else {
+					JFrameEscritorio escritorio = new JFrameEscritorio(partida);
+				}
+				
 				ventanaPadre.dispose();
 			}
 			

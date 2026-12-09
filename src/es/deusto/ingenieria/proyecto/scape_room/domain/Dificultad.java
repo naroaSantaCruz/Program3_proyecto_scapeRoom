@@ -34,9 +34,9 @@ public enum Dificultad {
 	// ----------------------------------------------------------------------------
 	public int getTiempo() {
 		return switch (this) {
-			case FACIL -> 90;
-			case MEDIA -> 60;
-			case DIFICIL -> 30;
+			case FACIL -> 90*60;
+			case MEDIA -> 60*60;
+			case DIFICIL -> 30*60;
 		};
 	}
 }

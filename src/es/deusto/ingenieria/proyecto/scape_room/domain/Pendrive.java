@@ -3,7 +3,10 @@ package es.deusto.ingenieria.proyecto.scape_room.domain;
 import java.util.ArrayList;
 import java.util.List;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
+
 public class Pendrive {
+	private int idPendrive;
 	private EstadoDocumento doc_armas_sis;
 	private EstadoDocumento doc_armas_fj;
 	private EstadoDocumento doc_asesinatos;
@@ -18,6 +21,7 @@ public class Pendrive {
 		this.doc_asesinatos = EstadoDocumento.BLOQUEADO;
 		this.doc_corruptos = EstadoDocumento.BLOQUEADO;
 		this.doc_expediente_jefe = EstadoDocumento.BLOQUEADO;
+		this.idPendrive = new GestorBD().crearPendrive(doc_armas_sis, doc_armas_fj, doc_asesinatos, doc_corruptos, doc_expediente_jefe);
 	}
 
 	public Pendrive(EstadoDocumento doc_armas_sis, EstadoDocumento doc_armas_fj, EstadoDocumento doc_asesinatos,
@@ -29,7 +33,6 @@ public class Pendrive {
 		this.doc_corruptos = doc_corruptos;
 		this.doc_expediente_jefe = doc_expediente_jefe;
 		
-		//crear pendrive en la BD 
 	}
 
 	//funciones para ver o actualizar los estados (enum) de cada documento
@@ -71,6 +74,16 @@ public class Pendrive {
 
 	public void actualizarEstado_expediente_jefe(EstadoDocumento doc_expediente_jefe) {
 		this.doc_expediente_jefe = doc_expediente_jefe;
+	}
+	
+	
+
+	public int getIdPendrive() {
+		return idPendrive;
+	}
+
+	public void setIdPendrive(int idPendrive) {
+		this.idPendrive = idPendrive;
 	}
 
 	//funcion que devuelve los documentos que por el momento se han guardado en el pendrive. Para determinar el tipo de final.
