@@ -7,6 +7,7 @@ import java.awt.Font;
 import java.awt.GridBagLayout;
 
 import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 
@@ -18,11 +19,12 @@ public class JDialogStickyNote extends JDialog {
 	private JTextArea texto;
 	private JPanel pCentral;
 
-	public JDialogStickyNote() {
+	public JDialogStickyNote(JFrame frame) {
+		super(frame,false);
+		
 		this.setLayout(new BorderLayout());
 		this.setSize(275,250);
 		this.setResizable(false);
-		this.setModal(false);
 		this.setUndecorated(true);
 		
 		pPrincipal = new JPanel(new BorderLayout());
