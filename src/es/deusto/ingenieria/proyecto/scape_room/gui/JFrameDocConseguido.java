@@ -13,9 +13,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Expediente;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.BordeVentana;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonLore;
+import es.deusto.ingenieria.proyecto.scape_room.gui.components.JFrameModeloExpediente;
 
 public class JFrameDocConseguido extends JFrame{
 
@@ -58,7 +61,7 @@ public class JFrameDocConseguido extends JFrame{
 		titulo.setForeground(new Color(96,189,239));
 		
 		mensaje = new JLabel("<html>Has superado mi prueba y has conseguido el documento '"+ docConseguido +"'. Se te ha guardado "
-				+ "en la carpeta 'Descargas'.</html>");
+				+ "en el explorador de archivos. </html>");
 		mensaje.setFont(new Font("Consolas", Font.PLAIN, 14));
 		mensaje.setForeground(Color.WHITE);
 		
@@ -74,7 +77,7 @@ public class JFrameDocConseguido extends JFrame{
 		panelCentral.add(texto, BorderLayout.CENTER);
 		panelCentral.add(foto, BorderLayout.EAST);
 		
-		botonContinuar = new JBotonLore("Abrir" + docConseguido);
+		botonContinuar = new JBotonLore("Abrir doc");
 		botonContinuar.setFocusPainted(false);
 		
 		panelEnhorabuena.add(panelCentral, BorderLayout.CENTER);
@@ -82,31 +85,35 @@ public class JFrameDocConseguido extends JFrame{
 		
 		this.add(panelEnhorabuena);
 		
+		eventosBoton(docConseguido);
+		
 		this.setVisible(true);
 	}
 	
-	public void eventosBoton() {		 
+	public void eventosBoton(String docConseguido) {		 
 		
 		botonContinuar.addActionListener(e -> {
-			/* ACTION LISTENER CONTINUAR
-			 * - Switch que abre el documento conseguido
-			 * 
-			 * - doc_expediente_jefe
-			 * new JFrameModeloExpediente(Expediente.directorSis());
-			 * 
-			 * - armas (2)
-			 * los abres
-			 * 
-			 * - doc_asesinatos
-			 * new JTableAsesinatos();
-			 */
-			
-			
-			/*
-			 * BASE DE DATOS
-			 * -> actualizar Pendrive a conseguido
-			 */
-			
+			//Switch que abre el documento conseguido y actualiza el pendrive
+			dispose();
+			switch (docConseguido) {
+			case "DOC_EXPEDIENTE_JEFE":
+				new JFrameModeloExpediente(Expediente.directorSis());
+				partida.getPendrive().actualizarEstado_expediente_jefe(EstadoDocumento.CONSEGUIDO);
+			case "DOC_ARMAS_SIS":
+				new JFrameDocArmas();
+				partida.getPendrive().actualizarEstado_armas_sis(EstadoDocumento.CONSEGUIDO);
+			case "DOC_ARMAS_FJ":
+				new JFrameDocArmasFj();
+				partida.getPendrive().actualizarEstado_armas_fj(EstadoDocumento.CONSEGUIDO);
+			case "DOC_ASESINATOS":
+				new JTableAsesinatos();
+				partida.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.CONSEGUIDO);
+				
+			//añadir un case para la tabla de corruptos
+				
+			default:
+				break;
+			}
 			
 		});
 	}
@@ -114,7 +121,7 @@ public class JFrameDocConseguido extends JFrame{
 	
 	
 	public static void main(String[] args) {
-		JFrameDocConseguido docConseguido = new JFrameDocConseguido("Doc_armas.doc");
+		JFrameDocConseguido docConseguido = new JFrameDocConseguido("DOC_EXPEDIENTE_JEFE");
 	}
 
 }

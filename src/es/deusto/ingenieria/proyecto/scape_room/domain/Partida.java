@@ -139,6 +139,16 @@ public class Partida {
 		return saltarIntro;
 	}
 
+
+	public Pendrive getPendrive() {
+		return pendrive;
+	}
+
+
+	public void setPendrive(Pendrive pendrive) {
+		this.pendrive = pendrive;
+	}
+	
 	
 }
 
