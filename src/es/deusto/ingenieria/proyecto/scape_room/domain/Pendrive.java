@@ -10,6 +10,16 @@ public class Pendrive {
 	private EstadoDocumento doc_corruptos;
 	private EstadoDocumento doc_expediente_jefe;
 	
+	
+	
+	public Pendrive() {
+		this.doc_armas_sis = EstadoDocumento.BLOQUEADO;
+		this.doc_armas_fj = EstadoDocumento.BLOQUEADO;
+		this.doc_asesinatos = EstadoDocumento.BLOQUEADO;
+		this.doc_corruptos = EstadoDocumento.BLOQUEADO;
+		this.doc_expediente_jefe = EstadoDocumento.BLOQUEADO;
+	}
+
 	public Pendrive(EstadoDocumento doc_armas_sis, EstadoDocumento doc_armas_fj, EstadoDocumento doc_asesinatos,
 			EstadoDocumento doc_corruptos, EstadoDocumento doc_expediente_jefe) {
 		super();
