@@ -289,6 +289,7 @@ public class JFrameEscritorio extends JFrame{
 
 	    bPendrive = new JBotonInicio("Extraer pendrive");
 	    bPendrive.setVisible(false); // aparece al pulsar el pendrive
+	    //TODO añadir boton para que salga un JPanel para añadir los documentos
 
 	    panelPendrive.add(lblPendrive, BorderLayout.NORTH);
 	    panelPendrive.add(bPendrive, BorderLayout.CENTER);
@@ -417,6 +418,7 @@ public class JFrameEscritorio extends JFrame{
 		    public void mouseClicked(MouseEvent e) {
 		        bPendrive.setVisible(true);
 		        panelPendrive.revalidate();
+		        //TODO falta algo para añadir documentos
 		    }
 		});
 
@@ -491,6 +493,7 @@ public class JFrameEscritorio extends JFrame{
 		//action listener para que vaya a el jframe
 		terminal.addActionListener(e -> {
 			ventanaTerminal=new JFrameTerminal();
+			
 		});
 		
 		//EXPLORADOR ARCHIVOS
