@@ -87,26 +87,17 @@ public class GestorBD {
 		
 	}
 	
-	
-	/*public void crearPartida(String nombreJugador, String dificultad,
-			int tiempoTotal, boolean saltarIntro) {
-		
-		String sqlPrendrive="INSERT INTO PENDRIVE (DOC_ARMAS_SIS,DOC_ARMAS_FJ,DOC_ASESINATOS,DOC_CORRUPTOS,"
-				+ "DOC_EXPEDIENTE_JEFE) VALUES(?,?,?,?,?)";
-		String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
-		String sqlPartida="INSERT INTO PARTIDA (ID_PD, ID_CR, TIEMPO_TOTAL, DIFICULTAD, TIEMPO_JUGADO,COMPLETADA, "
-				+ "NOMBRE_JUGADOR, FECHA_INICIO, SALTAR_INTRO, TIPO_FINAL) VALUES (?, ?, ?, ?, 0, 0, ?, ?, ?, ?)";
-		
-	}*/
-	
 	public void insertarCripticos() {
 		
 	}
 	
 
-	public int crearPartida(int tiempoTotal, Dificultad dificultad, int tiempoJugado, boolean completada, String nombreJugador,
-			LocalDateTime fechaInicio, boolean saltarIntro, TipoFinal tipoFinal,
-			int idCriptico, int idPartida,Pendrive pendrive) {
+	public int crearPartida(int tiempoTotal, Dificultad dificultad, String nombreJugador,
+	        LocalDateTime fechaInicio, boolean saltarIntro, TipoFinal tipoFinal,
+	        int idCriptico, int idPendrive) {
+		
+		int idPartida = -1;
+		
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
 			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
 			pstmt.execute();
@@ -116,14 +107,14 @@ public class GestorBD {
 					+ "NOMBRE_JUGADOR, FECHA_INICIO, SALTAR_INTRO, TIPO_FINAL) VALUES (?, ?, ?, ?, 0, 0, ?, ?, ?, ?)";
 			
 			pstmt=con.prepareStatement(sqlPartida);
-			pstmt.setInt(1, idPartida);
+			pstmt.setInt(1,idPendrive);
 			pstmt.setInt(2, idCriptico);
 			pstmt.setInt(3, tiempoTotal);
 			pstmt.setString(4, dificultad.name());
-			pstmt.setString(7,nombreJugador);
-			pstmt.setString(8, fechaInicio.toString());
-			pstmt.setBoolean(9, saltarIntro);
-			pstmt.setString(10,tipoFinal.name());
+			pstmt.setString(5,nombreJugador);
+			pstmt.setString(6, fechaInicio.toString());
+			pstmt.setBoolean(7, saltarIntro);
+			pstmt.setString(8,tipoFinal.name());
 			
 			int filas=pstmt.executeUpdate();
 			pstmt.close();
@@ -133,12 +124,12 @@ public class GestorBD {
 				pstmt = con.prepareStatement("SELECT last_insert_rowid()");//Se recupera el id que la BBDD le ha asignado a la partida
 				ResultSet rs = pstmt.executeQuery();
 				rs.next();
-				idPartida = rs.getInt(1);
+				idPartida= rs.getInt(1);
 				rs.close();
 				pstmt.close();
-				System.out.format("\n - Partida creada: %s");
+				System.out.format("\n - Partida creada con ID: %s",idPartida);
 			} else {
-				System.out.format("\n - No se ha creado la partida: %s");
+				System.out.format("\n - No se ha creado la partida");
 			}
 			
 
@@ -220,6 +211,67 @@ public class GestorBD {
 	
 	
 	public void guardarPartida(Partida partida) {
+		String sqlPartida = "UPDATE PARTIDA SET TIEMPO_JUGADO = ?, COMPLETADA = ?, FECHA_FIN = ?, TIPO_FINAL = ? "
+                + "WHERE ID_PART = ?";
+
+		String sqlPendrive = "UPDATE PENDRIVE SET DOC_ARMAS_SIS = ?, DOC_ARMAS_FJ = ?, DOC_ASESINATOS = ?, "
+		                 + "DOC_CORRUPTOS = ?, DOC_EXPEDIENTE_JEFE = ? "
+		                 + "WHERE ID_PD = (SELECT ID_PD FROM PARTIDA WHERE ID_PART = ?)";
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	        Statement stmt = con.createStatement()) {
+	        stmt.execute("PRAGMA foreign_keys = ON");
+	        
+	        try(PreparedStatement pstmt=con.prepareStatement(sqlPartida)){
+	        	pstmt.setInt(1, partida.getTiempoJugado());
+	        	pstmt.setBoolean(2, partida.isCompletada());
+	        	
+	        	
+	        	// FECHA_FIN puede ser null si la partida solo se ha pausado
+	            if (partida.getFechaFin() != null) {
+	                pstmt.setString(3, partida.getFechaFin().toString());
+	            } else {
+	                pstmt.setNull(3, java.sql.Types.VARCHAR);
+	            }
+	        
+	            
+	            if(partida.getTipoFinal()!=null) {
+	            	pstmt.setString(4, partida.getTipoFinal().name());
+	            }else {
+	                pstmt.setString(4, "SIN_FINAL");
+	            }
+	            
+	            //pstmt.setInt(5, partida.get); 
+	            
+
+	            int filas = pstmt.executeUpdate();
+	            if (filas == 1) {
+	                System.out.format("\n - Partida con ID %d guardada correctamente.\n");//partida.getIdPartida())
+	            } else {
+	                System.out.format("\n - No se encontró ninguna partida con ID %d para guardar.\n");//partida.getIdPartida())
+	            }
+	        
+	        }
+
+	        /*Pendrive pen=partida.getPendrive 
+	        if (pen != null) {
+	            try (PreparedStatement pstmtPd = con.prepareStatement(sqlPendrive)) {
+	                pstmtPd.setString(1, pen.getEstado_armas_sis().name());
+	                pstmtPd.setString(2, pen.getEstado_armas_fj().name());
+	                pstmtPd.setString(3, pen.getEstado_asesinatos().name());
+	                pstmtPd.setString(4, pen.getEstado_corruptos().name());
+	                pstmtPd.setString(5, pen.getEstado_expediente_jefe().name());
+	                pstmtPd.setInt(6, partida.getIdPartida());
+
+	                pstmtPd.executeUpdate();
+	            }
+	        }
+*/
+	    } catch (SQLException e) {
+	        System.err.format("[DB] Error al guardar la partida: %s\n", e.getMessage());
+	        e.printStackTrace();
+	    }
+				
 		
 	};
 
