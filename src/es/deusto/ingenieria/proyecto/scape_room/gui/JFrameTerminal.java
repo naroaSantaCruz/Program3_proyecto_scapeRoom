@@ -16,7 +16,9 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Expediente;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JFrameModeloExpediente;
 
 public class JFrameTerminal extends JFrame{
@@ -172,7 +174,7 @@ public class JFrameTerminal extends JFrame{
 			}
 			
 		}else if(comando.equals("ls -a")) {
-			salida.append("lista archivos+ocultos\n");
+			
 			if (carpetaActual.isEmpty()) {
 				for (String carpeta : mapaArchivos.keySet()) {
 					salida.append(carpeta + "/\n");
@@ -198,6 +200,12 @@ public class JFrameTerminal extends JFrame{
 				//new JFrameModeloExpediente(Expediente.directorSis()); NAIA LO HACE EN DOC_CONSEGUIDO
 				
 				//crear en el escritorio un acceso para poder abrirlo más veces
+			} else if(partes[1].equalsIgnoreCase("papelera")) {
+				new JFramePapelera();
+			}else if(partes[1].equalsIgnoreCase("chat")) {
+				new JFrameChat();
+			}else if(partes[1].equalsIgnoreCase("terminal")) {
+				new JFrameTerminal();
 			}
 			else{salida.append("TEXTO\n");} //RELLENAR
 			
@@ -249,4 +257,10 @@ public class JFrameTerminal extends JFrame{
 		entrada.requestFocusInWindow(); //IA
 	}
 
+	
+	
+	public static void main(String[] args) {
+		Partida partida = new Partida("jugador random", true, Dificultad.FACIL);
+		JFrameTerminal termi = new JFrameTerminal();
+	}
 }
