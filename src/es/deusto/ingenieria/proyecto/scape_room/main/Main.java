@@ -19,9 +19,9 @@ import es.deusto.ingenieria.proyecto.scape_room.gui.components.JFrameModeloExped
 
 public class Main {
 
+
 	public static void main(String[] args) {
 		JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
-
 
 	}
 
