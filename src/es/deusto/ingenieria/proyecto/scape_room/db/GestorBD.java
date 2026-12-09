@@ -99,6 +99,10 @@ public class GestorBD {
 		
 	}*/
 	
+	public void insertarCripticos() {
+		
+	}
+	
 	public int crearPartida(String nombreJugador, String dificultad,
 			int tiempoTotal, boolean saltarIntro) {
 
