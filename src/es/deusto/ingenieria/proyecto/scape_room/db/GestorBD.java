@@ -276,6 +276,58 @@ public class GestorBD {
 	}
 	
 	
+	//CODIGO COPIADO PARA PODER METER PARTIDAS TERMINADAS
+	public int crearPartida(int tiempoTotal, Dificultad dificultad, String nombreJugador,
+	        LocalDateTime fechaInicio, LocalDateTime fechaFin, boolean saltarIntro, TipoFinal tipoFinal,
+	        int idCriptico, int idPendrive, boolean completada, int tiempoJugado) {
+		
+		int idPartida = -1;
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
+			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
+			pstmt.execute();
+			pstmt.close();
+			
+			String sqlPartida="INSERT INTO PARTIDA (ID_PD, ID_CR, TIEMPO_TOTAL, DIFICULTAD, TIEMPO_JUGADO,COMPLETADA, "
+					+ "NOMBRE_JUGADOR, FECHA_INICIO, FECHA_FIN, SALTAR_INTRO, TIPO_FINAL) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)";
+			
+			pstmt=con.prepareStatement(sqlPartida);
+			pstmt.setInt(1,idPendrive);
+			pstmt.setInt(2, idCriptico);
+			pstmt.setInt(3, tiempoTotal);
+			pstmt.setString(4, dificultad.name());
+			pstmt.setInt(5, tiempoJugado);
+			pstmt.setBoolean(6, completada);
+			pstmt.setString(7,nombreJugador);
+			pstmt.setString(8, fechaInicio.toString());
+			pstmt.setString(9, fechaFin.toString());
+			pstmt.setBoolean(10, saltarIntro);
+			pstmt.setString(11,tipoFinal.name());
+			
+			int filas=pstmt.executeUpdate();
+			pstmt.close();
+			
+			//REVISAR ID PARTIDA
+			if (filas==1) {
+				pstmt = con.prepareStatement("SELECT last_insert_rowid()");//Se recupera el id que la BBDD le ha asignado a la partida
+				ResultSet rs = pstmt.executeQuery();
+				rs.next();
+				idPartida= rs.getInt(1);
+				rs.close();
+				pstmt.close();
+				System.out.format("\n - Partida creada con ID: %s",idPartida);
+			} else {
+				System.out.format("\n - No se ha creado la partida");
+			}
+			
+
+		} catch (Exception ex) {
+			System.err.format("\n* Error al crear la partida: %s", ex.getMessage());
+			ex.printStackTrace();
+		}
+
+		return idPartida;
+	}
 	/*String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
 	pstmt=con.prepareStatement(sqlCriptico);
 	ResultSet rs=pstmt.executeQuery();
@@ -385,10 +437,10 @@ public class GestorBD {
 		
 		return partidas;
 	}
-	
-	
+		
 	
 	public void guardarPartida(Partida partida) {
+
 		String sqlPartida = "UPDATE PARTIDA SET TIEMPO_JUGADO = ?, COMPLETADA = ?, FECHA_FIN = ?, TIPO_FINAL = ? "
                 + "WHERE ID_PART = ?";
 
@@ -452,6 +504,7 @@ public class GestorBD {
 				
 		
 	}
+	
 	//CODIGO DE LA IA (ES PARA PRUEBAS)
 	public void borrarPartidasYPendrives() {
 	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
@@ -470,6 +523,56 @@ public class GestorBD {
 	    } catch (SQLException e) {
 	        System.err.println("Error al borrar datos: " + e.getMessage());
 	    }
+	}
+	
+	public void crearPartida(Partida p) {
+		crearPartida(p.getTiempoTotal(), p.getDificultad(), p.getNombreJugador(), p.getFechaInicio(),
+				p.getFechaFin(), p.isSaltarIntro(), p.getTipoFinal(), p.getIdCriptico(), 
+				p.getPendrive().getIdPendrive(), p.isCompletada(), p.getTiempoJugado());
+	}
+
+	public void insertarPartidasTerminadas() {
+		//------------ Partidas generadas por la IA a modo de prueba:
+		Pendrive pd = new Pendrive();
+
+		Partida[] partidasPrueba = {
+		    new Partida(Dificultad.FACIL.getTiempo(), Dificultad.FACIL, 2540, true, "Leire",
+		            LocalDateTime.now().minusDays(10), LocalDateTime.now().minusDays(10).plusSeconds(2540),
+		            false, TipoFinal.FUGA, pd, 1, 1),
+
+		    new Partida(Dificultad.MEDIA.getTiempo(), Dificultad.MEDIA, 3120, true, "Jon",
+		            LocalDateTime.now().minusDays(8), LocalDateTime.now().minusDays(8).plusSeconds(3120),
+		            true, TipoFinal.SIS, pd, 2, 2),
+
+		    new Partida(Dificultad.MEDIA.getTiempo(), Dificultad.MEDIA, 3485, true, "Ane",
+		            LocalDateTime.now().minusDays(7), LocalDateTime.now().minusDays(7).plusSeconds(3485),
+		            false, TipoFinal.FJERDA, pd, 3, 3),
+
+		    new Partida(Dificultad.DIFICIL.getTiempo(), Dificultad.DIFICIL, 1580, true, "Naroa",
+		            LocalDateTime.now().minusDays(6), LocalDateTime.now().minusDays(6).plusSeconds(1580),
+		            false, TipoFinal.FUGA, pd, 4, 4),
+
+		    new Partida(Dificultad.DIFICIL.getTiempo(), Dificultad.DIFICIL, 1650, true, "Unai",
+		            LocalDateTime.now().minusDays(5), LocalDateTime.now().minusDays(5).plusSeconds(1650),
+		            true, TipoFinal.SIS, pd, 5, 5),
+
+		    new Partida(Dificultad.MEDIA.getTiempo(), Dificultad.MEDIA, 4100, true, "Mikel",
+		            LocalDateTime.now().minusDays(4), LocalDateTime.now().minusDays(4).plusSeconds(4100),
+		            false, TipoFinal.CARCEL, pd, 6, 6),
+
+		    new Partida(Dificultad.FACIL.getTiempo(), Dificultad.FACIL, 5200, true, "Maialen",
+		            LocalDateTime.now().minusDays(3), LocalDateTime.now().minusDays(3).plusSeconds(5200),
+		            false, TipoFinal.MUERTE, pd, 7, 7),
+
+		    new Partida(Dificultad.DIFICIL.getTiempo(), Dificultad.DIFICIL, 1755, true, "Iker",
+		            LocalDateTime.now().minusDays(2), LocalDateTime.now().minusDays(2).plusSeconds(1755),
+		            false, TipoFinal.FJERDA, pd, 8, 8)
+		};
+		//-------------------------------------------------------------
+		
+		for (Partida p: partidasPrueba) {
+			this.crearPartida(p);			
+		}
 	}
 	
 

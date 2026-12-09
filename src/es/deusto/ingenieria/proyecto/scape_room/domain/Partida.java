@@ -173,6 +173,19 @@ public class Partida {
 	public void setIdPartida(int idPartida) {
 		this.idPartida = idPartida;
 	}
+	
+	
+	
+
+	public int getIdCriptico() {
+		return idCriptico;
+	}
+
+
+
+	public void setIdCriptico(int idCriptico) {
+		this.idCriptico = idCriptico;
+	}
 
 
 

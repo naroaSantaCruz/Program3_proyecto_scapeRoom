@@ -32,7 +32,9 @@ public class Main {
 		//JFrameChat ventanaChat = new JFrameChat();
 		//JFrameDocArmas documentoArmasSis = new JFrameDocArmas();
 		//JFrameModeloExpediente modelo=new JFrameModeloExpediente();
-		//GestorBD gestorBD = new GestorBD()
+		GestorBD gestorBD = new GestorBD();
+//		gestorBD.borrarPartidasYPendrives();
+//		gestorBD.insertarPartidasTerminadas();
 		JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
 	}
 
