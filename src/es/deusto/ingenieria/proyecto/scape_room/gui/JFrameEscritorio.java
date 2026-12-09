@@ -627,12 +627,12 @@ public class JFrameEscritorio extends JFrame{
 	}
 
 	private void generarNotes() {
-		nota = new JDialogStickyNote();
+		nota = new JDialogStickyNote(this);
 		nota.setTexto(true);
 		nota.setLocation(160, 180);
 		nota.setVisible(true);
 		
-		notaPista = new JDialogStickyNote();
+		notaPista = new JDialogStickyNote(this);
 		notaPista.setTexto(false);
 		notaPista.setLocation(1200, 500);
 		notaPista.setVisible(true);
