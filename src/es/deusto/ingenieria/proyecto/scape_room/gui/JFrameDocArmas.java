@@ -6,9 +6,11 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -45,6 +47,8 @@ public class JFrameDocArmas extends JFrame{
 					int row, int column) {
 				JLabel result = new JLabel();
 				result.setHorizontalAlignment(SwingConstants.CENTER);
+				result.setVerticalAlignment(SwingConstants.CENTER);
+				result.setOpaque(false);
 				
 				switch (column) {
 				case 0: {
@@ -71,10 +75,16 @@ public class JFrameDocArmas extends JFrame{
 					result.setFont(new Font("Verdana", Font.PLAIN, 16));
 					break;
 				} case 4: {
-					result.setText(value.toString());
-					result.setForeground(Color.DARK_GRAY);
-					result.setFont(new Font("Verdana", Font.PLAIN, 16));
-					break;
+					JTextArea descrip = new JTextArea(); //con ayuda de IA (copilot)
+					descrip.setText(value.toString());
+					descrip.setLineWrap(true);
+					descrip.setWrapStyleWord(true);
+					descrip.setEditable(false);
+					descrip.setForeground(Color.DARK_GRAY);
+					descrip.setFont(new Font("Verdana", Font.PLAIN, 16));
+					descrip.setBorder(new EmptyBorder(20,20,20,20));
+					return descrip;
+					
 				} 
 				}
 				return result;
