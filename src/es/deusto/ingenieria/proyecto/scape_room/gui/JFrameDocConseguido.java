@@ -13,12 +13,15 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.BordeVentana;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonLore;
 
 public class JFrameDocConseguido extends JFrame{
 
 	private static final long serialVersionUID = 1L;
+	
+	private Partida partida;
 	
 	private JPanel panelEnhorabuena;
 	private JPanel panelCentral;
@@ -71,7 +74,7 @@ public class JFrameDocConseguido extends JFrame{
 		panelCentral.add(texto, BorderLayout.CENTER);
 		panelCentral.add(foto, BorderLayout.EAST);
 		
-		botonContinuar = new JBotonLore("Continuar");
+		botonContinuar = new JBotonLore("Abrir" + docConseguido);
 		botonContinuar.setFocusPainted(false);
 		
 		panelEnhorabuena.add(panelCentral, BorderLayout.CENTER);
@@ -81,6 +84,34 @@ public class JFrameDocConseguido extends JFrame{
 		
 		this.setVisible(true);
 	}
+	
+	public void eventosBoton() {		 
+		
+		botonContinuar.addActionListener(e -> {
+			/* ACTION LISTENER CONTINUAR
+			 * - Switch que abre el documento conseguido
+			 * 
+			 * - doc_expediente_jefe
+			 * new JFrameModeloExpediente(Expediente.directorSis());
+			 * 
+			 * - armas (2)
+			 * los abres
+			 * 
+			 * - doc_asesinatos
+			 * new JTableAsesinatos();
+			 */
+			
+			
+			/*
+			 * BASE DE DATOS
+			 * -> actualizar Pendrive a conseguido
+			 */
+			
+			
+		});
+	}
+	
+	
 	
 	public static void main(String[] args) {
 		JFrameDocConseguido docConseguido = new JFrameDocConseguido("Doc_armas.doc");
