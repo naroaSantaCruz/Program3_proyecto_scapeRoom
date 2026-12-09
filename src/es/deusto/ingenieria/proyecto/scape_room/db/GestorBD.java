@@ -124,6 +124,27 @@ public class GestorBD {
 			rs.close();
 			pstmt.close();
 			
+			
+			String sqlPen="INSERT INTO PENDRIVE (DOC_ARMAS_SIS,DOC_ARMAS_FJ,DOC_ASESINATOS,DOC_CORRUPTOS,"
+					+ "DOC_EXPEDIENTE_JEFE) VALUES(?,?,?,?,?)";
+			
+			pstmt=con.prepareStatement(sqlPen);
+			
+			for (int i = 1; i <= 5; i++) {
+				pstmt.setString(i, "BLOQUEADO");
+			}
+			pstmt.executeUpdate();
+			pstmt.close();
+			
+			
+			//Se recupera el id que la BBDD le ha asignado al pendrive
+			pstmt = con.prepareStatement("SELECT last_insert_rowid()");
+			rs = pstmt.executeQuery();
+			rs.next();
+			int idPd = rs.getInt(1);
+			rs.close();
+			pstmt.close();
+			
 
 		} catch (Exception ex) {
 			System.err.format("\n* Error al crear la partida: %s", ex.getMessage());
