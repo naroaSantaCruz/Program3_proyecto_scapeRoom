@@ -419,14 +419,14 @@ public class GestorBD {
 	                pstmt.setString(4, "SIN_FINAL");
 	            }
 	            
-	            //pstmt.setInt(5, partida.get); 
+	            pstmt.setInt(5, partida.getIdPartida()); 
 	            
 
 	            int filas = pstmt.executeUpdate();
 	            if (filas == 1) {
-	                System.out.format("\n - Partida con ID %d guardada correctamente.\n");//partida.getIdPartida())
+	                System.out.format("\n - Partida con ID %d guardada correctamente.\n",partida.getIdPartida());
 	            } else {
-	                System.out.format("\n - No se encontró ninguna partida con ID %d para guardar.\n");//partida.getIdPartida())
+	                System.out.format("\n - No se encontró ninguna partida con ID %d para guardar.\n", partida.getIdPartida() );
 	            }
 	        
 	        }

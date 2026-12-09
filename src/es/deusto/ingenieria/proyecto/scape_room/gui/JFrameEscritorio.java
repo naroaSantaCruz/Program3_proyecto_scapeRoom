@@ -30,6 +30,7 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonInicio;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JPanelTimer;
@@ -467,12 +468,12 @@ public class JFrameEscritorio extends JFrame{
 		bApagar.addActionListener(e -> {
 			menuDesplegable.setVisible(false);
 			int r = JOptionPane.showConfirmDialog(JFrameEscritorio.this,
-					"¿Quieres rendirte?", "Apagar", JOptionPane.YES_NO_OPTION);
+					"¿Quieres rendirte? (No se guardará el progreso)", "Apagar", JOptionPane.YES_NO_OPTION);
 			if (r == JOptionPane.YES_OPTION) {
 				JFrameEscritorio.this.dispose();
 				cerrarApps();
-				new JFrameMenuPrincipal();
 				panelTimer.terminarHilo();
+				new JFrameMenuPrincipal();
 		}
 	});
 
@@ -496,10 +497,15 @@ public class JFrameEscritorio extends JFrame{
 
 		bCerrarSesion.addActionListener(e -> {
 			//Ir a la pantalla de inicio de sesion, guardando datos
-			JFrameEscritorio.this.dispose();
-			cerrarApps();
-			new JFrameMenuPrincipal();
-			panelTimer.terminarHilo();
+			int r = JOptionPane.showConfirmDialog(JFrameEscritorio.this,
+					"¿Quieres cerrar la sesión? (la partida se guardará)", "Cerrar", JOptionPane.YES_NO_OPTION);
+			if (r == JOptionPane.YES_OPTION) {
+				panelTimer.terminarHilo();
+				new GestorBD().guardarPartida(partida);
+				JFrameEscritorio.this.dispose();
+				new JFrameMenuPrincipal();		
+		}
+
 	});
 		//mouse listener para que se cambie el borde
 		terminal.addMouseListener(new MouseAdapter() {

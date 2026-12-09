@@ -51,8 +51,7 @@ public class Partida {
 		this.pendrive = new Pendrive();
 		//llamar a crear la partida y que te devuelva el id
 		//asignar el id
-		//this.idCriptico = this.idCripticoRandom();
-		this.idCriptico = 1;
+		this.idCriptico = this.idCripticoRandom();
 		System.out.println("ID_CR = " + idCriptico);
 		System.out.println("ID_PD = " + pendrive.getIdPendrive());
 		this.idPartida = new GestorBD().crearPartida(tiempoTotal, dificultad, nombreJugador, 
@@ -157,8 +156,28 @@ public class Partida {
 		this.pendrive = pendrive;
 	}
 	
+	
+	
+	public void setSaltarIntro(boolean saltarIntro) {
+		this.saltarIntro = saltarIntro;
+	}
+
+
+
+	public int getIdPartida() {
+		return idPartida;
+	}
+
+
+
+	public void setIdPartida(int idPartida) {
+		this.idPartida = idPartida;
+	}
+
+
+
 	private int idCripticoRandom() {
-		int numCriptico = 0;
+		int numCriptico = 1;
 		try(BufferedReader reader = new BufferedReader(new FileReader("documents/cripticos.csv"))){
 			while (reader.readLine()!=null) {
 				numCriptico ++;

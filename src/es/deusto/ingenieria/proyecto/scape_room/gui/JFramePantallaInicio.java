@@ -30,6 +30,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 
 public class JFramePantallaInicio extends JFrame {
