@@ -328,21 +328,7 @@ public class GestorBD {
 
 		return idPartida;
 	}
-	/*String sqlCriptico="SELECT ID_CR FROM CRIPTICO ORDER BY RANDOM() LIMIT 1"; //consulta SQL que le pide a la base de datos un críptico al azar
-	pstmt=con.prepareStatement(sqlCriptico);
-	ResultSet rs=pstmt.executeQuery();
-	
-	if(!rs.next()) {
-		System.err.println("\n* No hay crípticos en la tabla CRIPTICO");
-		rs.close();
-		pstmt.close();
-		return -1;
-	}
-	int idCr = rs.getInt("ID_CR"); //lee el valor de la columna ID_CR de la fila actual y lo guarda en idCr.
-	rs.close();
-	pstmt.close();
-	
-	*/
+
 
 	public int crearPendrive(EstadoDocumento doc_armas_sis, EstadoDocumento doc_armas_fj, EstadoDocumento doc_asesinatos,
 			EstadoDocumento doc_corruptos, EstadoDocumento doc_expediente_jefe) {
@@ -483,7 +469,7 @@ public class GestorBD {
 	        
 	        }
 
-	        /*Pendrive pen=partida.getPendrive 
+	        Pendrive pen=partida.getPendrive();
 	        if (pen != null) {
 	            try (PreparedStatement pstmtPd = con.prepareStatement(sqlPendrive)) {
 	                pstmtPd.setString(1, pen.getEstado_armas_sis().name());
@@ -496,7 +482,7 @@ public class GestorBD {
 	                pstmtPd.executeUpdate();
 	            }
 	        }
-*/
+
 	    } catch (SQLException e) {
 	        System.err.format("[DB] Error al guardar la partida: %s\n", e.getMessage());
 	        e.printStackTrace();
