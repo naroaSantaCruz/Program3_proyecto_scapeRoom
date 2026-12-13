@@ -21,6 +21,10 @@ public class Main {
 
 
 	public static void main(String[] args) {
+//		GestorBD gestor = new GestorBD();
+//		gestor.crearTablas();
+//		gestor.inicializarTablaCriptico();
+//		gestor.insertarPartidasTerminadas();
 		JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
 
 	}
