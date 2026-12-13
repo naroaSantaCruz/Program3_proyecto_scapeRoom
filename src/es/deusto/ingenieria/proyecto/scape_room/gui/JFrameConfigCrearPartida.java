@@ -3,12 +3,14 @@ package es.deusto.ingenieria.proyecto.scape_room.gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -46,7 +48,9 @@ public class JFrameConfigCrearPartida extends JFrame{
 		this.ventanaPadre = ventanaPadre;
 		panelPrincipal = new JPanel(new BorderLayout());
 		panelInfo = new JPanel(new GridLayout(3,2,5,25));
+		panelInfo.setOpaque(false);
 		panelBotones = new JPanel();
+		panelBotones.setOpaque(false);
 		
 		JLabel labelNombre = new JLabel("Nombre del jugador: ");
 		labelNombre.setFont(FUENTE_TEXTO);
@@ -58,6 +62,7 @@ public class JFrameConfigCrearPartida extends JFrame{
 		nombreJugador = new JTextField();
 		cbDificultad = new JComboBox<Dificultad>(Dificultad.values());
 		intro = new JCheckBox(" Saltar");
+		intro.setOpaque(false);
 		intro.setFont(FUENTE_TEXTO);
 		
 		panelInfo.add(labelNombre);
@@ -70,23 +75,29 @@ public class JFrameConfigCrearPartida extends JFrame{
 		JLabel titulo = new JLabel("NUEVA PARTIDA");
 		titulo.setHorizontalAlignment(JLabel.CENTER);
 		titulo.setFont(FUENTE_TITULO);
+		titulo.setBorder(BorderFactory.createEmptyBorder(10,10,30,10));
 		
 		bCancelar = new JBotonMenu("Cancelar");
 		bCrear = new JBotonMenu("Crear");
 		
 		panelBotones.add(bCrear);
 		panelBotones.add(bCancelar);
+		panelBotones.setBorder(BorderFactory.createEmptyBorder(60,0,0,0));
 		
 		panelPrincipal.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-		
+		panelPrincipal.setOpaque(false);
 		panelPrincipal.add(titulo, BorderLayout.NORTH);
 		panelPrincipal.add(panelInfo, BorderLayout.CENTER);
 		panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
 		
-
+		JLabel labelFondo = new JLabel();
+		labelFondo.setIcon(new ImageIcon("images/cargar_partidas/fondoOpcionesCrear.png"));
+		labelFondo.setLayout(new FlowLayout());
+		labelFondo.add(panelPrincipal);
+		
 		ponerEscchadoresBotones();
 		this.setUndecorated(true);
-		this.setContentPane(panelPrincipal);
+		this.setContentPane(labelFondo);
 		this.setSize(new Dimension(700,400));
 		this.setLocationRelativeTo(null);
 		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
