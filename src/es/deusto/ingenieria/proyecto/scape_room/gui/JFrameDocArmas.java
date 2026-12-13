@@ -39,58 +39,6 @@ public class JFrameDocArmas extends JFrame{
 		scrollTabla.setBorder(new EmptyBorder(60,30,0,30));
 		scrollTabla.setBackground(new Color(244,255,221));
 		
-		//renderer de la tabla
-		TableCellRenderer armasRenderer = new TableCellRenderer() {
-			
-			@Override
-			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
-					int row, int column) {
-				JLabel result = new JLabel();
-				result.setHorizontalAlignment(SwingConstants.CENTER);
-				result.setVerticalAlignment(SwingConstants.CENTER);
-				result.setOpaque(false);
-				
-				switch (column) {
-				case 0: {
-					result.setText(value.toString());
-					result.setForeground(Color.DARK_GRAY);
-					result.setFont(new Font("Verdana", Font.PLAIN, 16));
-					break;
-				} case 1: {
-					result.setText(value.toString());
-					result.setForeground(Color.DARK_GRAY);
-					result.setFont(new Font("Verdana", Font.PLAIN, 16));
-					break;
-				} case 2: {
-					ImageIcon foto1 = new ImageIcon(value.toString());
-					Image redi = foto1.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
-					ImageIcon foto2 = new ImageIcon(redi);
-					result.setIcon(foto2);
-					result.setText("");
-					result.setToolTipText("Ver foto");
-					break;
-				} case 3: {
-					result.setText(value.toString());
-					result.setForeground(Color.DARK_GRAY);
-					result.setFont(new Font("Verdana", Font.PLAIN, 16));
-					break;
-				} case 4: {
-					JTextArea descrip = new JTextArea(); //con ayuda de IA (copilot)
-					descrip.setText(value.toString());
-					descrip.setLineWrap(true);
-					descrip.setWrapStyleWord(true);
-					descrip.setEditable(false);
-					descrip.setForeground(Color.DARK_GRAY);
-					descrip.setFont(new Font("Verdana", Font.PLAIN, 16));
-					descrip.setBorder(new EmptyBorder(20,20,20,20));
-					return descrip;
-					
-				} 
-				}
-				return result;
-			}
-		};
-		
 		//renderer de la cabecera
 		TableCellRenderer armasHeaderRendere = new TableCellRenderer() {
 			
@@ -107,6 +55,58 @@ public class JFrameDocArmas extends JFrame{
 				return result;
 			}
 		};
+		
+		//renderer de la tabla
+				TableCellRenderer armasRenderer = new TableCellRenderer() {
+					
+					@Override
+					public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
+							int row, int column) {
+						JLabel result = new JLabel();
+						result.setHorizontalAlignment(SwingConstants.CENTER);
+						result.setVerticalAlignment(SwingConstants.CENTER);
+						result.setOpaque(false);
+						
+						switch (column) {
+						case 0: {
+							result.setText(value.toString());
+							result.setForeground(Color.DARK_GRAY);
+							result.setFont(new Font("Verdana", Font.PLAIN, 16));
+							break;
+						} case 1: {
+							result.setText(value.toString());
+							result.setForeground(Color.DARK_GRAY);
+							result.setFont(new Font("Verdana", Font.PLAIN, 16));
+							break;
+						} case 2: {
+							ImageIcon foto1 = new ImageIcon(value.toString());
+							Image redi = foto1.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
+							ImageIcon foto2 = new ImageIcon(redi);
+							result.setIcon(foto2);
+							result.setText("");
+							result.setToolTipText("Ver foto");
+							break;
+						} case 3: {
+							result.setText(value.toString());
+							result.setForeground(Color.DARK_GRAY);
+							result.setFont(new Font("Verdana", Font.PLAIN, 16));
+							break;
+						} case 4: {
+							JTextArea descrip = new JTextArea(); //con ayuda de IA (copilot)
+							descrip.setText(value.toString());
+							descrip.setLineWrap(true);
+							descrip.setWrapStyleWord(true);
+							descrip.setEditable(false);
+							descrip.setForeground(Color.DARK_GRAY);
+							descrip.setFont(new Font("Verdana", Font.PLAIN, 16));
+							descrip.setBorder(new EmptyBorder(20,20,20,20));
+							return descrip;
+							
+						} 
+						}
+						return result;
+					}
+				};
 		
 		tablaArmasSis.addMouseListener(new MouseAdapter() {
 

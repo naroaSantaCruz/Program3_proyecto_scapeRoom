@@ -33,6 +33,13 @@ public class JFrameChat extends JFrame{
 	
 	private static final long serialVersionUID = 1L;
 	
+	private JButton archivoCifrado;
+	private JPanel mensajeArchivo;
+	private JLayeredPane burbuja;
+	private JLabel burb;
+	private JPanel botonText;
+	private JLabel nombre;
+	
 	private JPanel chatApp; //panel principal
 	private JPanel listaChats; //panel izquierda
 	private JPanel infoChat; //linea north con la informacion sobre el chat
@@ -42,13 +49,6 @@ public class JFrameChat extends JFrame{
 	private JPanel escribir; //barra de escribir
 	private JPanel panelConversacion;
 	private JScrollPane scrollConversacion;
-	
-	private JButton archivoCifrado;
-	private JPanel mensajeArchivo;
-	private JLayeredPane burbuja;
-	private JLabel burb;
-	private JPanel botonText;
-	private JLabel nombre;
 	
 	private JLabel fotoPerfil;
 	private JLabel fondoChat;
@@ -257,6 +257,32 @@ public class JFrameChat extends JFrame{
 		this.setVisible(true);
 	}
 	
+	public void contraseñaArchivo() {
+		JPasswordField contrasena = new JPasswordField();
+		contrasena.setPreferredSize(new Dimension(200,30));
+		
+		JLabel labelContra = new JLabel("Contraseña:");
+		JPanel panelContra = new JPanel();
+		panelContra.add(labelContra);
+		panelContra.add(contrasena);
+		panelContra.setPreferredSize(new Dimension(300,50));
+		
+		while ( true ) {
+			contrasena.setText("");
+			int respuesta = JOptionPane.showConfirmDialog(
+                    chat, panelContra, "Acceso ENCRIPTADO",
+                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+	
+        	String contraIntroducida = String.valueOf(contrasena.getPassword());
+            if ( contraIntroducida.equals("MG9") ) {
+            	new JFrameDocConseguido("DOC_ARMAS_SIS");
+				return;
+            } else {
+            	JOptionPane.showMessageDialog(chat,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
+            }
+		}
+	}
+	
 	public JPanel añadirMensajeDoc() {
 		//panel rectangular para meter en el Box Layout
 		mensajeArchivo = new JPanel(new BorderLayout());
@@ -332,32 +358,6 @@ public class JFrameChat extends JFrame{
 		mensajeArchivo.add(usuario, BorderLayout.SOUTH);
 		
 		return mensajeArchivo;
-	}
-	
-	public void contraseñaArchivo() {
-		JPasswordField contrasena = new JPasswordField();
-		contrasena.setPreferredSize(new Dimension(200,30));
-		
-		JLabel labelContra = new JLabel("Contraseña:");
-		JPanel panelContra = new JPanel();
-		panelContra.add(labelContra);
-		panelContra.add(contrasena);
-		panelContra.setPreferredSize(new Dimension(300,50));
-		
-		while ( true ) {
-			contrasena.setText("");
-			int respuesta = JOptionPane.showConfirmDialog(
-                    chat, panelContra, "Acceso ENCRIPTADO",
-                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-	
-        	String contraIntroducida = String.valueOf(contrasena.getPassword());
-            if ( contraIntroducida.equals("MG9") ) {
-            	new JFrameDocConseguido("DOC_ARMAS_SIS");
-				return;
-            } else {
-            	JOptionPane.showMessageDialog(chat,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
-            }
-		}
 	}
 	
 	public static void main(String[] args) {
