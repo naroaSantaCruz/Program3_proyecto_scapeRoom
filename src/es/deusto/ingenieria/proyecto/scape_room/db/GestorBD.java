@@ -109,7 +109,7 @@ public class GestorBD {
 	}
 	
 	/**
-	 * Recupera de la tabla CRIPTICO un criptico a partir de su nombre. 
+	 * Recupera de la tabla CRIPTICO un criptico a partir de su solución. 
 	 */
 	public Criptico getCripticoBySolucion(String solucion) {
 		Criptico c = null;
@@ -137,6 +137,40 @@ public class GestorBD {
 			System.out.println((String.format("Se ha recuperado el criptico %s", c)));			
 		} catch (Exception ex) {
 			System.err.println((String.format("Error recuperar el criptico con solución %s: %s", solucion, ex.getMessage())));						
+		}		
+		
+		return c;
+	}
+	
+	/**
+	 * Recupera de la tabla CRIPTICO un criptico a partir de su solución. 
+	 */
+	public Criptico getCripticoById(int id) {
+		Criptico c = null;
+		String sql = "SELECT * FROM CRIPTICO WHERE ID_CR = ? LIMIT 1";
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+		     PreparedStatement pStmt = con.prepareStatement(sql)) {			
+			
+			pStmt.setInt(1, id);
+			
+			ResultSet rs = pStmt.executeQuery();			
+
+			if (rs.next()) {
+				c = new Criptico(rs.getInt("ID_CR"), 
+						rs.getString("FRASE"), 
+						rs.getString("SOLUCION"),
+						rs.getString("DEFINICION"),
+						rs.getString("INDICADOR"),
+						rs.getString("RELLENO"),
+						rs.getInt("LETRAS"));
+			}
+			
+			rs.close();
+			
+			System.out.println((String.format("Se ha recuperado el criptico %s", c)));			
+		} catch (Exception ex) {
+			System.err.println((String.format("Error recuperar el criptico con id %d: %s", id, ex.getMessage())));						
 		}		
 		
 		return c;

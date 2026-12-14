@@ -37,7 +37,10 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.TreePath;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Criptico;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
+import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 
 public class JFrameExploradorArchivos extends JFrame {
@@ -47,6 +50,7 @@ public class JFrameExploradorArchivos extends JFrame {
 	private List<String> nombreFotosChat = Arrays.asList("9.png", "M.png", "G.png");
 	
 	private Partida partida;
+	private GestorBD gestor = new GestorBD();
 	
 	private JPanel pIzquierda;
 	private JPanel pCentro;
@@ -63,7 +67,7 @@ public class JFrameExploradorArchivos extends JFrame {
 	private JTextField barraBusqueda;
 	private JTextField txtRuta;
 	
-	private Map<String, List<String>> mapaTree;
+	public Map<String, List<String>> mapaTree;
 	
 	private ImageIcon flechaArriba = new ImageIcon("images/explorador_archivos/flecha-hacia-arriba.png");
 
@@ -87,7 +91,7 @@ public class JFrameExploradorArchivos extends JFrame {
 		
 		crearPanelSuperior();
 		
-		mapaTree = crearMapaArchivos();
+		mapaTree = this.partida.crearMapaArchivos();
 		
 		jTreeArchivos = crearTreeExplorador(mapaTree);
 		dobleClickNodo = dobleClick(jTreeArchivos,pCentro);
@@ -211,18 +215,7 @@ public class JFrameExploradorArchivos extends JFrame {
 		ImageIcon imagenEscalada = new ImageIcon(path);
 		return imagenEscalada = new ImageIcon(imagenEscalada.getImage().getScaledInstance(tamano, tamano, Image.SCALE_DEFAULT));
 	}
-	
-	public static Map<String,List<String>> crearMapaArchivos() {
-		Map<String, List<String>> mapaTree = new HashMap<String, List<String>>();
-		mapaTree.put("Escritorio", Arrays.asList("Papelera","Chat","Terminal"));
-		mapaTree.put("Documentos", Arrays.asList("Doc1","Doc2","Doc3","Doc4"));
-		mapaTree.put("Imágenes", Arrays.asList("9.png","G.png","M.png"));
-		mapaTree.put("Papelera de reciclaje", Arrays.asList("familia_fjerda.jpg"));
-		mapaTree.put("Facturas", Arrays.asList());
-		mapaTree.put("Asesinatos", Arrays.asList());
-		return mapaTree;
-	}
-	
+
 	private void subirDeNivel(JTree tree,JPanel panel) {
 		// código generado con ayuda de IA
 		TreePath rutaNodoSeleccionado = tree.getSelectionPath(); // cogemos la ruta del nodo actualmente seleccionado
@@ -668,46 +661,68 @@ public class JFrameExploradorArchivos extends JFrame {
 	}
 	
 	public void accesoCarpetaAsesinatos() {
-		JPasswordField contrasena = new JPasswordField();
-		contrasena.setPreferredSize(new Dimension(200,30));
-		
-		JLabel labelContra = new JLabel("Contraseña:");
-		JPanel panelContra = new JPanel();
-		panelContra.add(labelContra);
-		panelContra.add(contrasena);
-		panelContra.setPreferredSize(new Dimension(300,50));
-		
-		while ( true ) {
-			contrasena.setText("");
-			int respuesta = JOptionPane.showConfirmDialog(
-                    pCentro, panelContra, "Acceso ENCRIPTADO",
-                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-			if ( respuesta != JOptionPane.OK_OPTION ) {
-				JPanel nuevoPanel = new JPanel();
-				nuevoPanel.setLayout(new BorderLayout());
-				pCentro.removeAll();
-				pCentro.add(nuevoPanel, BorderLayout.CENTER);
-				pCentro.revalidate();
-				pCentro.repaint();
-				return;
+		if ( this.partida.getPendrive().getEstado_asesinatos().equals(EstadoDocumento.CONSEGUIDO)
+				|| this.partida.getPendrive().getEstado_asesinatos().equals(EstadoDocumento.GUARDADO)) {
+			JPanel nuevoPanel = crearPanelAsesinatos();
+			pCentro.removeAll();
+			pCentro.add(nuevoPanel, BorderLayout.CENTER);
+			pCentro.revalidate();
+			pCentro.repaint();
+			seleccionarNodoEnTree("Asesinatos");
+			return;
+		} else {
+			JPasswordField contrasena = new JPasswordField();
+			contrasena.setPreferredSize(new Dimension(200,30));
+			
+			JLabel labelContra = new JLabel("Contraseña:");
+			JPanel panelContra = new JPanel();
+			panelContra.add(labelContra);
+			panelContra.add(contrasena);
+			panelContra.setPreferredSize(new Dimension(300,50));
+			
+			while ( true ) {
+				contrasena.setText("");
+				int respuesta = JOptionPane.showConfirmDialog(
+	                    pCentro, panelContra, "Acceso ENCRIPTADO",
+	                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+				if ( respuesta != JOptionPane.OK_OPTION ) {
+					JPanel nuevoPanel = new JPanel();
+					nuevoPanel.setLayout(new BorderLayout());
+					pCentro.removeAll();
+					pCentro.add(nuevoPanel, BorderLayout.CENTER);
+					pCentro.revalidate();
+					pCentro.repaint();
+					return;
+				}
+	        	String contraIntroducida = String.valueOf(contrasena.getPassword());
+	            if ( contraIntroducida.equals(conseguirSolucionCriptico()) ) {
+	            	JFrameDocConseguido frameConseguido = new JFrameDocConseguido("DOC_ASESINATOS");
+	            	this.partida.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.CONSEGUIDO);
+	            	JPanel nuevoPanel = crearPanelAsesinatos();
+					pCentro.removeAll();
+					pCentro.add(nuevoPanel, BorderLayout.CENTER);
+					pCentro.revalidate();
+					pCentro.repaint();
+					seleccionarNodoEnTree("Asesinatos");
+					return;
+	            } else {
+	            	JOptionPane.showMessageDialog(pCentro,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
+	            }
 			}
-        	String contraIntroducida = String.valueOf(contrasena.getPassword());
-            if ( contraIntroducida.equals("paro") ) {
-            	JPanel nuevoPanel = crearPanelAsesinatos();
-				pCentro.removeAll();
-				pCentro.add(nuevoPanel, BorderLayout.CENTER);
-				pCentro.revalidate();
-				pCentro.repaint();
-				seleccionarNodoEnTree("Asesinatos");
-				return;
-            } else {
-            	JOptionPane.showMessageDialog(pCentro,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
-            }
 		}
 	}
 	
+	private String conseguirSolucionCriptico() {
+		int idCriptico = this.partida.getIdCriptico();
+		Criptico criptico = null;
+		criptico = this.gestor.getCripticoById(idCriptico);
+		return criptico.getSolucion();
+	}
+
 	public static void main(String[] args) {
 		Partida partida = new Partida("jugador random", true, Dificultad.FACIL);
+		System.out.println("Partida creada con pendrive " + partida.getPendrive());
+		partida.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.BLOQUEADO);
 		JFrameExploradorArchivos exploradorArchivos = new JFrameExploradorArchivos(partida);
 	}
 

@@ -8,6 +8,10 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 import javax.swing.JDialog;
@@ -203,6 +207,30 @@ public class Partida {
 		
 		
 		return idCriptico;
+	}
+	
+	public Map<String,List<String>> crearMapaArchivos() {
+		Map<String, List<String>> mapaTree = new HashMap<String, List<String>>();
+		mapaTree.put("Escritorio", Arrays.asList("Papelera","Chat","Terminal"));
+		mapaTree.put("Documentos", Arrays.asList("Doc1","Doc2","Doc3","Doc4"));
+		mapaTree.put("Imágenes", Arrays.asList("9.png","G.png","M.png"));
+		mapaTree.put("Papelera de reciclaje", Arrays.asList("familia_fjerda.jpg"));
+		mapaTree.put("Facturas", Arrays.asList());
+		mapaTree.put("Asesinatos", Arrays.asList());
+		mapaTree.put("Descargas", Arrays.asList());
+		if ( this.pendrive.getEstado_armas_fj().equals(EstadoDocumento.CONSEGUIDO) ) {
+			mapaTree.get("Descargas").add("Armas Fjerda");
+		}
+		if ( this.pendrive.getEstado_asesinatos().equals(EstadoDocumento.CONSEGUIDO) ) {
+			mapaTree.get("Descargas").add("Encargos SIS");
+		}
+		if ( this.pendrive.getEstado_corruptos().equals(EstadoDocumento.CONSEGUIDO) ) {
+			mapaTree.get("Descargas").add("Expedientes corruptos");
+		}
+		if ( this.pendrive.getEstado_expediente_jefe().equals(EstadoDocumento.CONSEGUIDO) ) {
+			mapaTree.get("Descargas").add("Expediente jefe");
+		}
+		return mapaTree;
 	}
 	
 }

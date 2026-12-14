@@ -49,7 +49,6 @@ public class JFrameTerminal extends JFrame{
 	private String carpetaActual = "";
 	private boolean permiso = false;
 	
-
 	public JFrameTerminal() {
 		// TODO Auto-generated constructor stub
 		cargarArchivos();
@@ -96,7 +95,7 @@ public class JFrameTerminal extends JFrame{
 	}
 
 	private void cargarArchivos() {
-		mapaArchivos = JFrameExploradorArchivos.crearMapaArchivos();
+		mapaArchivos = this.partida.crearMapaArchivos();
 	}
 	
 	
