@@ -19,8 +19,11 @@ import es.deusto.ingenieria.proyecto.scape_room.gui.components.JFrameModeloExped
 
 public class Main {
 
-
 	public static void main(String[] args) {
+//		GestorBD gestor = new GestorBD();
+//		gestor.crearTablas();
+//		gestor.inicializarTablaCriptico();
+//		gestor.insertarPartidasTerminadas();
 		JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
 	}
 

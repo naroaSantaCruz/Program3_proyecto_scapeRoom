@@ -392,11 +392,11 @@ public class JFrameEscritorio extends JFrame{
 		barraBusqueda.addActionListener(e->{
 			String escrito=barraBusqueda.getText();
 			if (((JPanelAnagrama) panelAnag).comprobar(escrito)) {
-				JOptionPane.showMessageDialog(JFrameEscritorio.this, "¡Fichero conseguido!");
+				new JFrameDocConseguido("corruptos");
 				panelAnag.setVisible(false);
 				barraBusqueda.setText("Buscar");
 			}else {
-				barraBusqueda.setText(" ");
+				barraBusqueda.setText("Doc_corruptos"); //TODO poner el doc que es
 			}
 		});
 		

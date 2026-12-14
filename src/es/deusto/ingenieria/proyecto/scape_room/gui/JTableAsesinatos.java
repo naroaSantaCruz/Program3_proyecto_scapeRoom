@@ -174,6 +174,7 @@ public class JTableAsesinatos extends JFrame {
 		
 		JScrollPane scrollPanel = new JScrollPane(tabla);
 		
+		this.setTitle("doc_asesinatos.table");
 		this.setSize(new Dimension(1000,500));
 		this.setLayout(new BorderLayout());
 		this.add(tabla.getTableHeader(),BorderLayout.NORTH);
