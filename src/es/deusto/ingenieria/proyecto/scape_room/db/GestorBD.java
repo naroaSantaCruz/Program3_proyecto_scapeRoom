@@ -23,7 +23,7 @@ import java.sql.SQLException;
 
 public class GestorBD {
 	
-	protected static final String DATABASE_FILE = "resources/db/escapeRoom.db";
+	protected static final String DATABASE_FILE = "resources/db/escapeRoom.db3";
 	protected static final String CONNECTION_STRING = "jdbc:sqlite:" + DATABASE_FILE;
 	protected static final String CSV_CRIPTICOS = "documents/cripticos.csv";
 
@@ -425,6 +425,7 @@ public class GestorBD {
 					while (resultado.next()) {
 						int idPartida = resultado.getInt("ID_PART");
 						int idCrip = resultado.getInt("ID_CR");
+						int idPendrive = resultado.getInt("ID_PD");
 						int tiempo_total = resultado.getInt("TIEMPO_TOTAL");
 						Dificultad dificultad = Dificultad.valueOf(resultado.getString("DIFICULTAD"));
 						int tiempoJugado = resultado.getInt("TIEMPO_JUGADO");
@@ -438,10 +439,10 @@ public class GestorBD {
 						};
 						boolean saltarIntro = resultado.getBoolean("SALTAR_INTRO");
 						
-						//Busacar y cargar el pendrive en base al id
-						
+						Pendrive pendrive = cargarPendrive(idPendrive);
+				
 						Partida partida = new Partida(tiempo_total, dificultad, tiempoJugado, completada, 
-								nombre, fechaInicio, fechaFin, saltarIntro, tipoFinal, null, idCrip, idPartida);
+								nombre, fechaInicio, fechaFin, saltarIntro, tipoFinal, pendrive, idCrip, idPartida);
 						
 						partidas.add(partida);
 					};
@@ -458,6 +459,39 @@ public class GestorBD {
 		return partidas;
 	}
 		
+	public Pendrive cargarPendrive (int idPendrive) {
+		String sentencia = "SELECT * FROM PENDRIVE WHERE ID_PD = ?";
+		Pendrive pendrive = null;
+
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				Statement stmt = con.createStatement()) {
+				
+				stmt.execute("PRAGMA foreign_keys = ON");
+				
+				try(PreparedStatement pstmt = con.prepareStatement(sentencia)){
+					pstmt.setInt(1, idPendrive);
+					
+					ResultSet resultado = pstmt.executeQuery();
+					EstadoDocumento doc_armas_sis = EstadoDocumento.valueOf(resultado.getString("DOC_ARMAS_SIS"));
+					EstadoDocumento doc_armas_fj = EstadoDocumento.valueOf(resultado.getString("DOC_ARMAS_FJ"));
+					EstadoDocumento doc_asesinatos = EstadoDocumento.valueOf(resultado.getString("DOC_ASESINATOS"));
+					EstadoDocumento doc_corruptos = EstadoDocumento.valueOf(resultado.getString("DOC_CORRUPTOS"));
+					EstadoDocumento doc_expediente_jefe = EstadoDocumento.valueOf(resultado.getString("DOC_EXPEDIENTE_JEFE"));
+					pendrive = new Pendrive(doc_armas_sis, doc_armas_fj,  doc_asesinatos,
+												doc_corruptos,  doc_expediente_jefe);
+					
+				}
+					
+				catch(SQLException e) {
+					System.err.format("[DB] Error al cargar las partidas: %s\n", e.getMessage());
+				}
+				
+			} catch (SQLException e) {
+				System.err.format("[DB] Error al crear tablas: %s\n", e.getMessage());
+			}
+		return pendrive;
+		
+	}
 	
 	public void guardarPartida(Partida partida) {
 

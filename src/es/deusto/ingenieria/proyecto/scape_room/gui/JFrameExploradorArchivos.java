@@ -630,7 +630,7 @@ public class JFrameExploradorArchivos extends JFrame {
 		
 		switch (nombre) {
 		case "Terminal":
-			if (confirmarApertura("la Terminal")) new JFrameTerminal();
+			if (confirmarApertura("la Terminal")) new JFrameTerminal(this.partida);
 			break;
 		case "Chat":
 			if (confirmarApertura("el Chat")) new JFrameChat();

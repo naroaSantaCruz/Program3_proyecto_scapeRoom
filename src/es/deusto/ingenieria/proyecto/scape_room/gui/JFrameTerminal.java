@@ -45,12 +45,14 @@ public class JFrameTerminal extends JFrame{
 	private JTextField entrada;
 	private JLabel prompt;
 	private Map<String, List<String>> mapaArchivos;
+	private Partida partida;
 	
 	private String carpetaActual = "";
 	private boolean permiso = false;
 	
-	public JFrameTerminal() {
+	public JFrameTerminal(Partida partida) {
 		// TODO Auto-generated constructor stub
+		this.partida = partida;
 		cargarArchivos();
 		crearComponentes();
 		actualizarPosicion();
@@ -204,7 +206,7 @@ public class JFrameTerminal extends JFrame{
 			}else if(partes[1].equalsIgnoreCase("chat")) {
 				new JFrameChat();
 			}else if(partes[1].equalsIgnoreCase("terminal")) {
-				new JFrameTerminal();
+				new JFrameTerminal(this.partida);
 			}
 			else{salida.append("TEXTO\n");} //RELLENAR
 			
@@ -258,8 +260,8 @@ public class JFrameTerminal extends JFrame{
 
 	
 	
-	public static void main(String[] args) {
-		Partida partida = new Partida("jugador random", true, Dificultad.FACIL);
-		JFrameTerminal termi = new JFrameTerminal();
-	}
+//	public static void main(String[] args) {
+//		Partida partida = new Partida("jugador random", true, Dificultad.FACIL);
+//		JFrameTerminal termi = new JFrameTerminal();
+//	}
 }

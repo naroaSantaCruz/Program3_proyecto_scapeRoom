@@ -522,7 +522,7 @@ public class JFrameEscritorio extends JFrame{
 		
 		//action listener para que vaya a el jframe
 		terminal.addActionListener(e -> {
-			ventanaTerminal=new JFrameTerminal();
+			ventanaTerminal=new JFrameTerminal(this.partida);
 			
 		});
 		
