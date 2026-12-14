@@ -8,6 +8,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -231,6 +232,38 @@ public class Partida {
 			mapaTree.get("Descargas").add("Expediente jefe");
 		}
 		return mapaTree;
+	}
+	
+	public TipoFinal tipoFinalPartida() {
+		String[] docsFj = {"doc_armas_fj","doc_corruptos"}; //documentos que perjudican a fjerda
+		String[] docsSis = {"doc_armas_sis","doc_expediente_jefe", "doc_asesinatos"}; //documentos que perjudican al sis
+		
+		int numDocFj = 0;
+		int numDocSis = 0;
+		
+		for(String documento: pendrive.getDocumentos_guardados()) {
+			for(String doc: docsFj) {
+				if (doc.equals(documento)) {
+					numDocFj++;
+				}
+			}
+			for(String dc: docsSis) {
+				if(dc.equals(documento)) {
+					numDocSis++;
+				}
+			}
+			
+		}
+		
+		if(numDocFj > numDocSis) {//si se han entregado mas documentos perjudiciales para Fjerda...
+			
+		} else if(numDocFj < numDocSis) { //si se han entregado más documentos perjudiciales para el Sis...
+			
+		} else { //si se han entregado el mismo numero de documentos por organizacion...
+			
+		}
+		
+		return tipoFinal;
 	}
 	
 }
