@@ -107,7 +107,7 @@ public class Criptico {
 
 	@Override
 	public String toString() {
-		return String.format("%d,%s;%s;%s:%s;%s;%d", id, frase, solucion, definicion, indicadores, rellenos, numLetras);
+		return String.format("%d,%s;%s;%s;%s;%s;%d", id, frase, solucion, definicion, indicadores, rellenos, numLetras);
 	}
 
 	
