@@ -98,16 +98,16 @@ public class JFrameDocConseguido extends JFrame{
 			switch (docConseguido) {
 			case "DOC_EXPEDIENTE_JEFE":
 				new JFrameModeloExpediente(Expediente.directorSis());
-				partida.getPendrive().actualizarEstado_expediente_jefe(EstadoDocumento.CONSEGUIDO);
+				//partida.getPendrive().actualizarEstado_expediente_jefe(EstadoDocumento.CONSEGUIDO);
 			case "DOC_ARMAS_SIS":
 				new JFrameDocArmas();
-				partida.getPendrive().actualizarEstado_armas_sis(EstadoDocumento.CONSEGUIDO);
+				//partida.getPendrive().actualizarEstado_armas_sis(EstadoDocumento.CONSEGUIDO);
 			case "DOC_ARMAS_FJ":
 				new JFrameDocArmasFj();
-				partida.getPendrive().actualizarEstado_armas_fj(EstadoDocumento.CONSEGUIDO);
+				//partida.getPendrive().actualizarEstado_armas_fj(EstadoDocumento.CONSEGUIDO);
 			case "DOC_ASESINATOS":
 				new JTableAsesinatos();
-				partida.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.CONSEGUIDO);
+				//partida.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.CONSEGUIDO);
 				
 			//añadir un case para la tabla de corruptos
 				

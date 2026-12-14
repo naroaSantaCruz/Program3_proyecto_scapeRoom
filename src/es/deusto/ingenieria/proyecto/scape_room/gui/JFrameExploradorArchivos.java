@@ -721,7 +721,6 @@ public class JFrameExploradorArchivos extends JFrame {
 
 	public static void main(String[] args) {
 		Partida partida = new Partida("jugador random", true, Dificultad.FACIL);
-		System.out.println("Partida creada con pendrive " + partida.getPendrive());
 		partida.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.BLOQUEADO);
 		JFrameExploradorArchivos exploradorArchivos = new JFrameExploradorArchivos(partida);
 	}
