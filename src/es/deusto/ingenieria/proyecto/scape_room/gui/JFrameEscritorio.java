@@ -459,7 +459,7 @@ public class JFrameEscritorio extends JFrame{
 		
 		bPenDocs.addActionListener(e -> {
 			System.out.println("Panel añadir docs");
-			//TODO new JFrame....
+			//new JFrameAñadirDocumentosPen(partida.getPendrive());
 
 		});
 		
