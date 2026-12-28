@@ -600,7 +600,7 @@ public class GestorBD {
 
 		    new Partida(Dificultad.MEDIA.getTiempo(), Dificultad.MEDIA, 3485, true, "Ane",
 		            LocalDateTime.now().minusDays(7), LocalDateTime.now().minusDays(7).plusSeconds(3485),
-		            false, TipoFinal.FJERDA, pd, 3, 3),
+		            false, TipoFinal.VIRUS, pd, 3, 3),
 
 		    new Partida(Dificultad.DIFICIL.getTiempo(), Dificultad.DIFICIL, 1580, true, "Naroa",
 		            LocalDateTime.now().minusDays(6), LocalDateTime.now().minusDays(6).plusSeconds(1580),
@@ -620,7 +620,7 @@ public class GestorBD {
 
 		    new Partida(Dificultad.DIFICIL.getTiempo(), Dificultad.DIFICIL, 1755, true, "Iker",
 		            LocalDateTime.now().minusDays(2), LocalDateTime.now().minusDays(2).plusSeconds(1755),
-		            false, TipoFinal.FJERDA, pd, 8, 8)
+		            false, TipoFinal.VIRUS, pd, 8, 8)
 		};
 		//-------------------------------------------------------------
 		

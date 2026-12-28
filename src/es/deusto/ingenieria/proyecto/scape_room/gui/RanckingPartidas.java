@@ -253,7 +253,7 @@ public class RanckingPartidas extends JFrame{
 		p3.setTipoFinal(TipoFinal.FUGA);
 		p4.setTipoFinal(TipoFinal.MUERTE);
 		p5.setTipoFinal(TipoFinal.SIS);
-		p6.setTipoFinal(TipoFinal.FJERDA);
+		p6.setTipoFinal(TipoFinal.VIRUS);
 		p7.setTipoFinal(TipoFinal.FUGA);
 		p8.setTipoFinal(TipoFinal.MUERTE);
 		p9.setTipoFinal(TipoFinal.CARCEL);
