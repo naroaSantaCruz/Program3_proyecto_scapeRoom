@@ -24,10 +24,25 @@ public enum TipoFinal {
 		};				
 	}
 	
-	//funcion que devuelve una lista con las fotos(rutas) de las viñetas de cada caso
+	//funcion que devuelve una lista con las fotos(rutas o imageIcon) de las viñetas de cada caso
 	public ArrayList<String> vinnetasFinal() {
-		ArrayList<String> fotos = new ArrayList<String>();
 		//lo he creado para que no de error, entiendo que esto ira con un switch como en getIcon()
+		ArrayList<String> fotos = new ArrayList<String>();
+		fotos.add("images/tipo_final/vin1.png");
+		fotos.add("images/tipo_final/vin2.png");
+		fotos.add("images/tipo_final/vin3.png");
+		fotos.add("images/tipo_final/vin4.png");
 		return fotos;
+	}
+	
+	public ImageIcon getFondo() {
+		return switch (this) {
+		case SIS -> new ImageIcon("images/tipo_final/fondoFinalSis.png");
+		case CARCEL -> new ImageIcon("images/tipo_final/fondoFinalCarcel.png");
+		case MUERTE -> 	new ImageIcon("images/tipo_final/fondoFinalMuerte.png");
+		case FUGA -> new ImageIcon("images/tipo_final/fondoFinalFuga.png");
+		
+		default -> new ImageIcon("images/tipo_final/fondoFinalVirus.png");					
+	};	
 	}
 }
