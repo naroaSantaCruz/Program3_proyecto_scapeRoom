@@ -252,15 +252,28 @@ public class Partida {
 					numDocSis++;
 				}
 			}
-			
 		}
 		
 		if(numDocFj > numDocSis) {//si se han entregado mas documentos perjudiciales para Fjerda...
+			tipoFinal = TipoFinal.SIS;
 			
 		} else if(numDocFj < numDocSis) { //si se han entregado más documentos perjudiciales para el Sis...
+			int prob = (int) (Math.random()*100) + 1;
+			if(prob < 50) { // 50% -> carcel
+				tipoFinal = TipoFinal.CARCEL;
+			} else if(prob > 70) { // 30% -> fuga
+				tipoFinal = TipoFinal.FUGA;
+			} else { // 20% -> muerte
+				tipoFinal = TipoFinal.MUERTE;
+			}
 			
 		} else { //si se han entregado el mismo numero de documentos por organizacion...
-			
+			int prob2 = (int) (Math.random()*100) + 1;
+			if(prob2 < 20) { // 20%
+				tipoFinal = TipoFinal.FUGA;
+			} else { // 80%
+				tipoFinal = TipoFinal.MUERTE;
+			}
 		}
 		
 		return tipoFinal;

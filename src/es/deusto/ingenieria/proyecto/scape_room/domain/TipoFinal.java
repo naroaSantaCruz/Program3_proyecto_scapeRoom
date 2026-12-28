@@ -9,17 +9,17 @@ import javax.swing.ImageIcon;
 //Código modificado para adaptarse a los valores requeridos
 
 public enum TipoFinal {
-	SIS,FJERDA,CARCEL,MUERTE,FUGA,EN_CURSO;
+	SIS,CARCEL,MUERTE,FUGA,VIRUS,EN_CURSO;
 
 	
 	public ImageIcon getIcon() {
 		return switch (this) {
 			case SIS -> new ImageIcon("images/menu_opciones_juego/finalSIS.png");
-			case FJERDA -> 	new ImageIcon("images/menu_opciones_juego/finalFjerda.png");
 			case CARCEL -> new ImageIcon("images/menu_opciones_juego/finalCarcel.png");
 			case MUERTE -> 	new ImageIcon("images/menu_opciones_juego/finalMuerte.png");
+			case FUGA -> new ImageIcon("images/menu_opciones_juego/finalFuga.png");
 			
-			default -> new ImageIcon("images/menu_opciones_juego/finalFuga.png");					
+			default -> new ImageIcon("images/menu_opciones_juego/finalVirus.png");					
 		};				
 	}
 }
