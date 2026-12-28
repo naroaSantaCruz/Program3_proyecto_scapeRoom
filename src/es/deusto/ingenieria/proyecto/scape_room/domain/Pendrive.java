@@ -12,6 +12,7 @@ public class Pendrive {
 	private EstadoDocumento doc_asesinatos;
 	private EstadoDocumento doc_corruptos;
 	private EstadoDocumento doc_expediente_jefe;
+	private EstadoDocumento doc_arbol_genealogico;
 	
 	
 	
@@ -21,6 +22,7 @@ public class Pendrive {
 		this.doc_asesinatos = EstadoDocumento.BLOQUEADO;
 		this.doc_corruptos = EstadoDocumento.BLOQUEADO;
 		this.doc_expediente_jefe = EstadoDocumento.BLOQUEADO;
+		this.doc_arbol_genealogico = EstadoDocumento.CONSEGUIDO;
 		this.idPendrive = new GestorBD().crearPendrive(doc_armas_sis, doc_armas_fj, doc_asesinatos, doc_corruptos, doc_expediente_jefe);
 	}
 
@@ -32,6 +34,7 @@ public class Pendrive {
 		this.doc_asesinatos = doc_asesinatos;
 		this.doc_corruptos = doc_corruptos;
 		this.doc_expediente_jefe = doc_expediente_jefe;
+		this.doc_arbol_genealogico = EstadoDocumento.CONSEGUIDO;
 		
 	}
 
@@ -76,6 +79,13 @@ public class Pendrive {
 		this.doc_expediente_jefe = doc_expediente_jefe;
 	}
 	
+	public EstadoDocumento getEstado_arbol_genealogico() {
+		return doc_arbol_genealogico;
+	}
+
+	public void actualizarEstado_arbol_genealogico(EstadoDocumento doc_arbol_genealogico) {
+		this.doc_arbol_genealogico = doc_arbol_genealogico;
+	}
 	
 
 	public int getIdPendrive() {
@@ -95,6 +105,7 @@ public class Pendrive {
 		if(this.doc_asesinatos.equals(EstadoDocumento.GUARDADO)) docsGuardados.add("doc_asesinatos");
 		if(this.doc_corruptos.equals(EstadoDocumento.GUARDADO)) docsGuardados.add("doc_corruptos");
 		if(this.doc_expediente_jefe.equals(EstadoDocumento.GUARDADO)) docsGuardados.add("doc_expediente_jefe");
+		if(this.doc_arbol_genealogico.equals(EstadoDocumento.GUARDADO)) docsGuardados.add("doc_arbol_genealogico");
 		
 		return docsGuardados;
 	}
@@ -103,7 +114,7 @@ public class Pendrive {
 	public String toString() {
 		return "Pendrive [doc_armas_sis=" + doc_armas_sis + ", doc_armas_fj=" + doc_armas_fj + ", doc_asesinatos="
 				+ doc_asesinatos + ", doc_corruptos=" + doc_corruptos + ", doc_expediente_jefe=" + doc_expediente_jefe
-				+ "]";
+				+ ", doc_arbol_genealogico=" + doc_arbol_genealogico +"]";
 	}
 	
 	

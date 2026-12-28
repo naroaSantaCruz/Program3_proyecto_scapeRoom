@@ -1,6 +1,7 @@
 package es.deusto.ingenieria.proyecto.scape_room.domain;
 
 import java.awt.Color;
+import java.util.ArrayList;
 
 import javax.swing.ImageIcon;
 
@@ -21,5 +22,12 @@ public enum TipoFinal {
 			
 			default -> new ImageIcon("images/menu_opciones_juego/finalVirus.png");					
 		};				
+	}
+	
+	//funcion que devuelve una lista con las fotos(rutas) de las viñetas de cada caso
+	public ArrayList<String> vinnetasFinal() {
+		ArrayList<String> fotos = new ArrayList<String>();
+		//lo he creado para que no de error, entiendo que esto ira con un switch como en getIcon()
+		return fotos;
 	}
 }

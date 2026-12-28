@@ -235,7 +235,7 @@ public class Partida {
 	}
 	
 	public TipoFinal tipoFinalPartida() {
-		String[] docsFj = {"doc_armas_fj","doc_corruptos"}; //documentos que perjudican a fjerda
+		String[] docsFj = {"doc_armas_fj","doc_corruptos", "doc_arbol_genealogico"}; //documentos que perjudican a fjerda
 		String[] docsSis = {"doc_armas_sis","doc_expediente_jefe", "doc_asesinatos"}; //documentos que perjudican al sis
 		
 		int numDocFj = 0;
