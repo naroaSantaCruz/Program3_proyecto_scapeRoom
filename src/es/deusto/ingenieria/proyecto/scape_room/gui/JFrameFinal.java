@@ -6,10 +6,13 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -42,7 +45,7 @@ public class JFrameFinal extends JFrame{
 		panelPrincipal = new JPanel(new BorderLayout());
 		panelPrincipal.setOpaque(false);
 		
-		panelVinneta = new JPanel(new GridLayout(2,2,30,30));
+		panelVinneta = new JPanel(new GridLayout(1,4,30,30));
 		panelVinneta.setOpaque(false);
 		
 		panelTexto = new JPanel(new BorderLayout());
@@ -67,17 +70,17 @@ public class JFrameFinal extends JFrame{
 		
 		panelPrincipal.add(panelVinneta, BorderLayout.CENTER);
 		panelPrincipal.add(panelTexto, BorderLayout.SOUTH);
-		panelPrincipal.setBorder(new EmptyBorder(20,20,0,20));
+		panelPrincipal.setBorder(BorderFactory.createEmptyBorder(100,80,80,80));
 		
 		JLabel labelFondo = new JLabel();
-		labelFondo.setIcon(this.tFinal.getFondo());
+		labelFondo.setIcon(escalarImagen(this.tFinal.getFondo()));
 		labelFondo.setLayout(new FlowLayout());
 		labelFondo.add(panelPrincipal);
 		
 		eventos();
 		this.setUndecorated(true);
 		this.setContentPane(labelFondo);
-		this.setSize(new Dimension(500,700));
+		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		this.setLocationRelativeTo(null);
 		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 		this.setVisible(true);
@@ -145,6 +148,22 @@ public class JFrameFinal extends JFrame{
 			this.dispose();
 			//actualizar ranking y abrir?
 		});
+	}
+	
+	//IA:
+	private ImageIcon escalarImagen (ImageIcon icono) {
+		Dimension pantalla = Toolkit.getDefaultToolkit().getScreenSize();
+
+		int ancho = pantalla.width;
+		int alto = pantalla.height;
+		Image imagenEscalada = icono.getImage().getScaledInstance(
+			    ancho,
+			    alto,
+			    Image.SCALE_SMOOTH
+			);
+
+			ImageIcon iconoEscalado = new ImageIcon(imagenEscalada);
+			return iconoEscalado;
 	}
 	
 	public static void main(String[] args) {

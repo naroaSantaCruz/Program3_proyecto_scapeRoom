@@ -24,25 +24,39 @@ public enum TipoFinal {
 		};				
 	}
 	
+	public Color getColor() {
+		return switch (this) {
+			case SIS -> new Color(174,187,197);
+			case CARCEL -> new Color(227,113,35);
+			case MUERTE -> 	new Color(171,56,58);
+			case FUGA -> new Color(63,97,185);
+			
+			default -> new Color(49,232,59);					
+		};				
+	}
+	
 	//funcion que devuelve una lista con las fotos(rutas o imageIcon) de las viñetas de cada caso
 	public ArrayList<String> vinnetasFinal() {
 		//lo he creado para que no de error, entiendo que esto ira con un switch como en getIcon()
 		ArrayList<String> fotos = new ArrayList<String>();
-		fotos.add("images/tipo_final/vin1.png");
-		fotos.add("images/tipo_final/vin2.png");
-		fotos.add("images/tipo_final/vin3.png");
-		fotos.add("images/tipo_final/vin4.png");
+		if (this.equals(SIS)) {
+			fotos.add("images/tipo_final/finalSIS1.png");
+			fotos.add("images/tipo_final/finalSIS2.png");
+			fotos.add("images/tipo_final/finalSIS3.png");
+			fotos.add("images/tipo_final/finalSIS4.png");
+		}
+		
 		return fotos;
 	}
 	
 	public ImageIcon getFondo() {
 		return switch (this) {
-		case SIS -> new ImageIcon("images/tipo_final/fondoFinalSis.png");
-		case CARCEL -> new ImageIcon("images/tipo_final/fondoFinalCarcel.png");
-		case MUERTE -> 	new ImageIcon("images/tipo_final/fondoFinalMuerte.png");
-		case FUGA -> new ImageIcon("images/tipo_final/fondoFinalFuga.png");
+		case SIS -> new ImageIcon("images/tipo_final/fondoFinalSis2.png");
+		case CARCEL -> new ImageIcon("images/tipo_final/fondoFinalCarcel2.png");
+		case MUERTE -> 	new ImageIcon("images/tipo_final/fondoFinalMuerte2.png");
+		case FUGA -> new ImageIcon("images/tipo_final/fondoFinalFuga2.png");
 		
-		default -> new ImageIcon("images/tipo_final/fondoFinalVirus.png");					
+		default -> new ImageIcon("images/tipo_final/fondoFinalVirus2.png");					
 	};	
 	}
 }

@@ -20,7 +20,9 @@ import es.deusto.ingenieria.proyecto.scape_room.gui.components.JFrameModeloExped
 public class Main {
 
 	public static void main(String[] args) {
-//		GestorBD gestor = new GestorBD();
+		GestorBD gestor = new GestorBD();
+//		gestor.borrarPartidasYPendrives();
+//		gestor.insertarPartidasTerminadas();
 //		gestor.crearTablas();
 //		gestor.inicializarTablaCriptico();
 //		gestor.insertarPartidasTerminadas();
