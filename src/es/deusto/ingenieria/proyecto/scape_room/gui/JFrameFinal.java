@@ -1,18 +1,26 @@
 package es.deusto.ingenieria.proyecto.scape_room.gui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.border.EmptyBorder;
 
 import es.deusto.ingenieria.proyecto.scape_room.domain.TipoFinal;
+import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonLore;
 
 public class JFrameFinal extends JFrame{
 
@@ -26,28 +34,55 @@ public class JFrameFinal extends JFrame{
 	private JPanel panelTexto;
 	
 	private Thread hilo;
+	private String rutaCsv = "documents/tiposFinal.csv";
 	
 
-	public JFrameFinal() {
+	public JFrameFinal(TipoFinal tFinal) {
+		this.tFinal = tFinal;
 		panelPrincipal = new JPanel(new BorderLayout());
+		panelPrincipal.setOpaque(false);
 		
 		panelVinneta = new JPanel(new GridLayout(2,2,30,30));
+		panelVinneta.setOpaque(false);
 		
 		panelTexto = new JPanel(new BorderLayout());
+		panelTexto.setOpaque(false);
+		JLabel descripcionFin = new JLabel();
+		JLabel icono = new JLabel();
+		bTerminar = new JBotonLore("Terminar");
 		
+		String decr = buscarDescripcion();
+		descripcionFin.setText(decr);
+		descripcionFin.setHorizontalAlignment(SwingConstants.CENTER);
+		descripcionFin.setForeground(Color.WHITE);
+		descripcionFin.setFont(new Font("Monospaced", Font.PLAIN, 14));
+		icono.setIcon(this.tFinal.getIcon());
+		icono.setHorizontalAlignment(SwingConstants.CENTER);
+		
+		panelTexto.add(icono, BorderLayout.NORTH);
+		panelTexto.add(descripcionFin, BorderLayout.CENTER);
+		panelTexto.add(bTerminar, BorderLayout.SOUTH);
+		panelTexto.setVisible(false);
+		panelTexto.setBorder(new EmptyBorder(20,0,0,0));
+		
+		panelPrincipal.add(panelVinneta, BorderLayout.CENTER);
+		panelPrincipal.add(panelTexto, BorderLayout.SOUTH);
+		panelPrincipal.setBorder(new EmptyBorder(20,20,0,20));
 		
 		JLabel labelFondo = new JLabel();
-		labelFondo.setIcon(tFinal.getFondo());
+		labelFondo.setIcon(this.tFinal.getFondo());
 		labelFondo.setLayout(new FlowLayout());
 		labelFondo.add(panelPrincipal);
 		
 		eventos();
 		this.setUndecorated(true);
 		this.setContentPane(labelFondo);
-		this.setSize(new Dimension(700,400));
+		this.setSize(new Dimension(500,700));
 		this.setLocationRelativeTo(null);
 		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 		this.setVisible(true);
+		
+		añadirVinnetasThread();
 		
 	}
 	
@@ -62,7 +97,7 @@ public class JFrameFinal extends JFrame{
 						JLabel vin = new JLabel();
 						vin.setIcon(new ImageIcon(rutaVin));
 						panelVinneta.add(vin);
-						panelVinneta.revalidate();
+						panelVinneta.revalidate(); //uso de IA (Claude)
 						panelVinneta.repaint();
 					});
 					
@@ -72,10 +107,37 @@ public class JFrameFinal extends JFrame{
 						return;
 					}
 				}
+				
+				SwingUtilities.invokeLater(() -> {
+					panelTexto.setVisible(true);
+					panelTexto.revalidate();
+					panelTexto.repaint();
+				});
 			}
 			
 		};
 		hilo.start();
+	}
+	
+	private String buscarDescripcion() {
+		String descripcion = null;
+		File decrCsv = new File(rutaCsv);
+		try {
+			Scanner leerCsv = new Scanner(decrCsv);
+			Boolean encontrado = false;
+			while (leerCsv.hasNextLine() && encontrado.equals(false)) {
+				String[] datos = leerCsv.next().split(";");
+				TipoFinal tipo = TipoFinal.valueOf(datos[0].toString().toUpperCase());
+				if(tipo instanceof TipoFinal && tipo.equals(this.tFinal)) {
+					descripcion = datos[1];
+					encontrado = true;
+				}
+			}
+			leerCsv.close();
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		return descripcion;
 	}
 	
 	private void eventos() {
@@ -86,7 +148,7 @@ public class JFrameFinal extends JFrame{
 	}
 	
 	public static void main(String[] args) {
-		JFrameFinal fin = new JFrameFinal();
+		JFrameFinal fin = new JFrameFinal(TipoFinal.SIS);
 	}
 	
 }
