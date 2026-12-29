@@ -6,6 +6,8 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -15,15 +17,17 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
 import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Pendrive;
 
 public class JFrameAñadirDocumentosPen extends JFrame{
 
 	private static final long serialVersionUID = 1L;
-	private static final String [] nombres= {"doc_armas_sis", "doc_armas_fj", "doc_asesinatos", 
-			"doc_corruptos", "doc_expediente_jefe"};
-
+	private static final String [] nombres= {"DOC_ARMAS_SIS", "DOC_ARMAS_FJ", "DOC_ASESINATOS", 
+			"DOC_CORRUPTOS", "DOC_EXPEDIENTE_JEFE"};
 	// Estética de explorador de Windows
 	private static final Color LINEA = new Color(208, 208, 208);
 	private static final Color LINEA_SUAVE = new Color(236, 236, 236);
@@ -45,11 +49,21 @@ public class JFrameAñadirDocumentosPen extends JFrame{
 	private ImageIcon iconoCarpeta;
 	private ImageIcon iconoPendrive;
 	private ImageIcon iconoArchivo;
+	
+	private Partida partida;
+	
+	private static final Color SELECCION = new Color(205, 232, 255); // azul de selección de Windows
+	private static final Color HOVER = new Color(229, 243, 255);     // azul más claro al pasar el ratón
+
+	private int seleccionado = -1;      // número del documento marcado, -1 si no hay ninguno
+	private JLabel filaSeleccionada;    // la fila marcada, para poder quitarle el color
 
 	public JFrameAñadirDocumentosPen(Pendrive pendrive) {
 		this.pendrive=pendrive;
 		crearPaneles();
-		rellenarColumnas();  
+		rellenarColumnas();
+		actualizarBoton();   // al empezar no hay nada marcado, así que el botón sale desactivado
+		eventos();
 		configurarVentana();
 	}
 	
@@ -128,16 +142,38 @@ public class JFrameAñadirDocumentosPen extends JFrame{
 		}
 	}
 	
+	// Cambia el estado de un documento a partir de su nombre
+	private void setEstado(String doc, EstadoDocumento estado) {
+		switch (doc) {
+		case "DOC_ARMAS_SIS":
+			pendrive.actualizarEstado_armas_sis(estado);
+			break;
+		case "DOC_ARMAS_FJ":
+			pendrive.actualizarEstado_armas_fj(estado);
+			break;
+		case "DOC_ASESINATOS":
+			pendrive.actualizarEstado_asesinatos(estado);
+			break;
+		case "DOC_CORRUPTOS":
+			pendrive.actualizarEstado_corruptos(estado);
+			break;
+		case "DOC_EXPEDIENTE_JEFE":
+			pendrive.actualizarEstado_expediente_jefe(estado);
+			break;
+		default:
+			break;
+		}
+	}
 	private void rellenarColumnas() {
 		for (int i = 0; i < nombres.length; i++) {
 			EstadoDocumento estado = getEstado(i);
 
 			if (estado == EstadoDocumento.CONSEGUIDO) {
-				pCentroIzquierda.add(crearFila(nombres[i]));
+				pCentroIzquierda.add(crearFila(i));
 			} else if (estado == EstadoDocumento.GUARDADO) {
-				pCentroDerecha.add(crearFila(nombres[i]));
+				pCentroDerecha.add(crearFila(i));
 			}
-			// si está BLOQUEADO no se hace nada
+			// si está BLOQUEADO no aparece
 		}
 
 		// Mensaje si una columna se queda vacía
@@ -150,14 +186,44 @@ public class JFrameAñadirDocumentosPen extends JFrame{
 	}
 
 	// Una fila de la lista: icono + nombre + línea fina debajo
-	private JLabel crearFila(String nombre) {
-		JLabel fila = new JLabel(nombre, iconoArchivo, SwingConstants.LEFT);
+	private JLabel crearFila(int i) {
+		JLabel fila = new JLabel(nombres[i], iconoArchivo, SwingConstants.LEFT);
 		fila.setIconTextGap(10);
 		fila.setFont(FUENTE);
 		fila.setForeground(TEXTO);
+		fila.setOpaque(true);
+		fila.setBackground(Color.white);
 		fila.setBorder(BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(0, 0, 1, 0, LINEA_SUAVE),
 				BorderFactory.createEmptyBorder(8, 16, 8, 16)));
+		
+		
+		fila.addMouseListener(new MouseAdapter() {
+
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				// TODO Auto-generated method stub
+				selecionar(i,fila);
+			}
+
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				// TODO Auto-generated method stub
+				if(fila!=filaSeleccionada) {
+					fila.setBackground(HOVER);				}
+			}
+
+			@Override
+			public void mouseExited(MouseEvent e) {
+				// TODO Auto-generated method stub
+				if (fila != filaSeleccionada) {
+					fila.setBackground(Color.WHITE);
+				}
+			}
+		});
+		
+		
+		
 		return fila;
 	}
 
@@ -175,6 +241,72 @@ public class JFrameAñadirDocumentosPen extends JFrame{
 				.getScaledInstance(tam, tam, Image.SCALE_SMOOTH));
 	}
 	
+	
+	private void selecionar(int i, JLabel fila) {
+		if (filaSeleccionada != null) {
+			filaSeleccionada.setBackground(Color.WHITE);
+		}
+
+		if (fila == filaSeleccionada) { // segundo clic sobre la misma: se desmarca
+			seleccionado = -1;
+			filaSeleccionada = null;
+		} else {
+			seleccionado = i;
+			filaSeleccionada = fila;
+			fila.setBackground(SELECCION);
+		}
+		actualizarBoton();
+	}
+	
+	
+	
+	private void actualizarBoton() {
+		if (seleccionado == -1) {
+			bAñadirEliminar.setEnabled(false);
+			bAñadirEliminar.setText("Añadir / Quitar");
+		} else if (getEstado(seleccionado) == EstadoDocumento.CONSEGUIDO) {
+			bAñadirEliminar.setEnabled(true);
+			bAñadirEliminar.setText("Añadir al pendrive");
+		} else {
+			bAñadirEliminar.setEnabled(true);
+			bAñadirEliminar.setText("Quitar del pendrive");
+		}
+	}
+	
+	
+	//Código extraído de una fuente externa (IA): ------------------
+	//Fuente: Claude
+	//Código adaptado a los nombres de nuestra clase
+	// Vacía las dos columnas y las rellena otra vez con los estados actuales
+	private void refrescar() {
+		pCentroIzquierda.removeAll();   // quita todas las filas de la columna izquierda
+		pCentroDerecha.removeAll();     // y de la derecha
+		seleccionado = -1;              // ya no hay ningún documento marcado
+		filaSeleccionada = null;
+		rellenarColumnas();             // las vuelve a crear leyendo los estados del pendrive
+		actualizarBoton();              // el botón vuelve a quedar desactivado
+
+		pCentroIzquierda.revalidate();  // recalcula dónde va cada fila
+		pCentroIzquierda.repaint();     // vuelve a dibujar el panel
+		pCentroDerecha.revalidate();
+		pCentroDerecha.repaint();
+	}
+	
+	
+	private void eventos() {
+		bAñadirEliminar.addActionListener(e->{
+			String doc = nombres[seleccionado];
+			if (getEstado(seleccionado) == EstadoDocumento.CONSEGUIDO) {
+				setEstado(doc, EstadoDocumento.GUARDADO);
+			} else {
+				setEstado(doc, EstadoDocumento.CONSEGUIDO);
+			}
+			refrescar();
+		});
+	}
+	
+	
+	
 	private void configurarVentana() {
 		this.setTitle("Pendrive");
 		this.setSize(520, 380);
@@ -184,14 +316,10 @@ public class JFrameAñadirDocumentosPen extends JFrame{
 	}
 
 	public static void main(String[] args) {
-		Pendrive prueba = new Pendrive(
-				EstadoDocumento.CONSEGUIDO,   // armas SIS
-				EstadoDocumento.GUARDADO,     // armas FJ
-				EstadoDocumento.BLOQUEADO,    // asesinatos
-				EstadoDocumento.CONSEGUIDO,   // corruptos
-				EstadoDocumento.BLOQUEADO);   // expediente del jefe
-
-		new JFrameAñadirDocumentosPen(prueba);
+		Partida p = new Partida("Prueba", false, Dificultad.MEDIA); // pon un valor que exista en vuestro enum
+		p.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.CONSEGUIDO);
+		p.getPendrive().actualizarEstado_corruptos(EstadoDocumento.CONSEGUIDO);
+		new JFrameEscritorio(p);
 	}
 	
 }

@@ -392,7 +392,7 @@ public class JFrameEscritorio extends JFrame{
 		barraBusqueda.addActionListener(e->{
 			String escrito=barraBusqueda.getText();
 			if (((JPanelAnagrama) panelAnag).comprobar(escrito)) {
-				new JFrameDocConseguido("corruptos");
+				new JFrameDocConseguido("DOC_CORRUPTOS");
 				panelAnag.setVisible(false);
 				barraBusqueda.setText("Buscar");
 			}else {
@@ -459,7 +459,7 @@ public class JFrameEscritorio extends JFrame{
 		
 		bPenDocs.addActionListener(e -> {
 			System.out.println("Panel añadir docs");
-			//new JFrameAñadirDocumentosPen(partida.getPendrive());
+			new JFrameAñadirDocumentosPen(partida.getPendrive());
 
 		});
 		
