@@ -6,6 +6,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -27,11 +28,15 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
+import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
+import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JPanelMensaje;
 
 public class JFrameChat extends JFrame{
 	
 	private static final long serialVersionUID = 1L;
+	
+	private Partida partida;
 	
 	private JButton archivoCifrado;
 	private JPanel mensajeArchivo;
@@ -270,16 +275,40 @@ public class JFrameChat extends JFrame{
 		while ( true ) {
 			contrasena.setText("");
 			int respuesta = JOptionPane.showConfirmDialog(
-                    chat, panelContra, "Acceso ENCRIPTADO",
+                    chat, panelContra, "Acceso IMAGENES",
                     JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-	
+			if(respuesta !=  JOptionPane.OK_OPTION) {
+				return;
+			}
         	String contraIntroducida = String.valueOf(contrasena.getPassword());
             if ( contraIntroducida.equals("MG9") ) {
+            	//ayuda IA para borrar action listener
+            	for(ActionListener al: archivoCifrado.getActionListeners()) {
+            		archivoCifrado.removeActionListener(al);
+            	}
+            	archivoCifrado.addActionListener(e -> archivoDesbloqueado());
+            	partida.getPendrive().actualizarEstado_armas_sis(EstadoDocumento.CONSEGUIDO);
             	new JFrameDocConseguido("DOC_ARMAS_SIS");
 				return;
             } else {
             	JOptionPane.showMessageDialog(chat,"Contraseña incorrecta. Inténtalo de nuevo.","Error",JOptionPane.ERROR_MESSAGE);
             }
+		}
+	}
+	
+	public void archivoDesbloqueado() {
+		new JFrameDocArmas();
+		return;
+	}
+	
+	public void abrirArchivo() {
+		//dependiendo del estado del archivo en el pendrive se abre directamente o pide contraseña
+		if (partida.getPendrive().getEstado_armas_sis().equals(EstadoDocumento.BLOQUEADO)) {
+			contraseñaArchivo();
+			return;
+		} else {
+			archivoDesbloqueado();
+			return;
 		}
 	}
 	
@@ -324,7 +353,7 @@ public class JFrameChat extends JFrame{
 			}
 		});
 		
-		archivoCifrado.addActionListener(e -> contraseñaArchivo());
+		archivoCifrado.addActionListener(e -> abrirArchivo());
 		
 			//Nombre del documento. Se coloca detras del boton.
 		nombre = new JLabel("Registro_armas_SIS.doc");
@@ -360,8 +389,8 @@ public class JFrameChat extends JFrame{
 		return mensajeArchivo;
 	}
 	
-	public static void main(String[] args) {
-		JFrameChat chat = new JFrameChat();
-	}
+//	public static void main(String[] args) {
+//		JFrameChat chat = new JFrameChat();
+//	}
 
 }

@@ -98,18 +98,27 @@ public class JFrameDocConseguido extends JFrame{
 			switch (docConseguido) {
 			case "DOC_EXPEDIENTE_JEFE":
 				new JFrameModeloExpediente(Expediente.directorSis());
+				break;
 				//partida.getPendrive().actualizarEstado_expediente_jefe(EstadoDocumento.CONSEGUIDO);
 			case "DOC_ARMAS_SIS":
 				new JFrameDocArmas();
+				break;
 				//partida.getPendrive().actualizarEstado_armas_sis(EstadoDocumento.CONSEGUIDO);
 			case "DOC_ARMAS_FJ":
 				new JFrameDocArmasFj();
+				break;
 				//partida.getPendrive().actualizarEstado_armas_fj(EstadoDocumento.CONSEGUIDO);
 			case "DOC_ASESINATOS":
 				new JTableAsesinatos();
+				break;
 				//partida.getPendrive().actualizarEstado_asesinatos(EstadoDocumento.CONSEGUIDO);
-				
-			//añadir un case para la tabla de corruptos
+			case "DOC_CORRUPTOS":
+				new JTableCorruptos();
+				break;
+			//no estoy segura de si esto es necesario
+			case "DOC_ARBOL_GENEALOGICO":
+				new JFrameVisualizarImagenes("images/explorador_archivos/familia_fjerda.jpg", panelCentral);
+				break;
 				
 			default:
 				break;
@@ -121,7 +130,7 @@ public class JFrameDocConseguido extends JFrame{
 	
 	
 	public static void main(String[] args) {
-		JFrameDocConseguido docConseguido = new JFrameDocConseguido("DOC_ASESINATOS");
+		JFrameDocConseguido docConseguido = new JFrameDocConseguido("DOC_ARMAS_FJ");
 	}
 
 }
