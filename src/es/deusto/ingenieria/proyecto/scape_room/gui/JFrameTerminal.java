@@ -17,6 +17,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 import es.deusto.ingenieria.proyecto.scape_room.domain.Dificultad;
+import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Expediente;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JFrameModeloExpediente;
@@ -124,7 +125,7 @@ public class JFrameTerminal extends JFrame{
 			String comando = entrada.getText().trim();
 			entrada.setText("");
 			if (!comando.isEmpty()) {
-				salida.append("> " + comando + "\n");
+				salida.append(prompt.getText() + comando + "\n");
 				ejecutarComando(comando.toLowerCase());
 				salida.setCaretPosition(salida.getDocument().getLength()); // scroll al final
 			}
@@ -132,99 +133,119 @@ public class JFrameTerminal extends JFrame{
 	}
 
 	private void ejecutarComando(String comando) {
-		String[] partes = comando.split(" ");  // parte el texto por los espacios
-		String orden = partes[0];
+		String[] partes = comando.split("\\s+"); // ignora múltiples espacios (papelera de reciclaje) IA
+	    String orden = partes[0];
 		
-		// TODO: aquí irán los comandos que llevan a conseguir el fichero
-		if (comando.equals("help")) {
-			mostrarAyuda();
-			
-		} else if (comando.equals("cl")) {
-			salida.setText("");
-			mostrarMensajeInicial();
-			
-		}else if(comando.equals("pwd")) {
-			salida.append("/" + carpetaActual + "\n\n");
-			
-		}else if (comando.equals("ls")) {
-			if (carpetaActual.isEmpty()) {
-				for (String carpeta : mapaArchivos.keySet()) {
-					salida.append(carpeta + "/\n");
-				}
-			} else {
-				for (String archivo : mapaArchivos.get(carpetaActual)) {
-					salida.append(archivo + "\n");
-				}
-			}
-			salida.append("\n");
-			
-		} else if (orden.equals("cd")) {
-			if (partes.length < 2) {
-				salida.append("cd: falta el nombre de la carpeta\n\n");
-			} else if (partes[1].equals("..")) {
-				carpetaActual = ""; // subir a la raíz
-				actualizarPosicion();
-			} else {
-				String carpeta = buscarCarpeta(partes[1]);
-				if (!carpetaActual.isEmpty() || carpeta == null) {
-					salida.append("cd: " + partes[1] + ": no existe\n\n");
-				} else {
-					carpetaActual = carpeta; // entrar
-					actualizarPosicion();
-				}
-			}
-			
-		}else if(comando.equals("ls -a")) {
-			
-			if (carpetaActual.isEmpty()) {
-				for (String carpeta : mapaArchivos.keySet()) {
-					salida.append(carpeta + "/\n");
-				}
-			} else {
-				for (String archivo : mapaArchivos.get(carpetaActual)) {
-					salida.append(archivo + "\n");
-				}
-				if(carpetaActual.equals("Documentos")) {
-					salida.append("expediente \n");
-				}
-			}
-			salida.append("\n");
-			
-			
-			
-		}else if(orden.equals("cat")){
-			if(partes[1].equalsIgnoreCase("expediente") && permiso==false) {
-				salida.append("Permiso denegado\n");
-			}else if(partes[1].equalsIgnoreCase("expediente") && permiso==true) {
-				this.setVisible(false);
-				new JFrameDocConseguido("DOC_EXPEDIENTE_JEFE");
-				//new JFrameModeloExpediente(Expediente.directorSis()); NAIA LO HACE EN DOC_CONSEGUIDO
-				
-				//crear en el escritorio un acceso para poder abrirlo más veces
-			} else if(partes[1].equalsIgnoreCase("papelera")) {
-				new JFramePapelera();
-			}else if(partes[1].equalsIgnoreCase("chat")) {
-				new JFrameChat();
-			}else if(partes[1].equalsIgnoreCase("terminal")) {
-				new JFrameTerminal(this.partida);
-			}
-			else{salida.append("TEXTO\n");} //RELLENAR
-			
-		}
-		else if(orden.equals("chmod") && partes[1].equals("+r")) {
-			if(partes[2].equalsIgnoreCase("expediente")) {
-				permiso=true;
-				salida.append("Permiso actualizado\n");
-			}else {
-				salida.append("El archivo ya se puede leer\n");
-			}
-		}
-		
-		
-		else {
-			salida.append("Comando no encontrado: " + comando + "\n");
-			salida.append("Escribe 'help' para ver los comandos disponibles.\n\n");
-		}
+		//Aquí irán los comandos que llevan a conseguir el fichero
+	    if (comando.equals("help")) {
+	        mostrarAyuda();
+
+	    } else if (comando.equals("cl")) {
+	        salida.setText("");
+	        mostrarMensajeInicial();
+
+	    } else if (comando.equals("pwd")) {
+	        salida.append("/" + carpetaActual + "\n\n");
+
+	    } else if (comando.equals("ls")) {
+	        cargarArchivos(); // refresca por si se ha desbloqueado algo en Descargas
+	        if (carpetaActual.isEmpty()) {
+	            for (String carpeta : mapaArchivos.keySet()) {
+	                salida.append(carpeta + "/\n");
+	            }
+	        } else {
+	            for (String archivo : mapaArchivos.get(carpetaActual)) {
+	                salida.append(archivo + "\n");
+	            }
+	        }
+	        salida.append("\n");
+
+	    } else if (comando.equals("ls -a")) {
+	        cargarArchivos();
+	        if (carpetaActual.isEmpty()) {
+	            for (String carpeta : mapaArchivos.keySet()) {
+	                salida.append(carpeta + "/\n");
+	            }
+	        } else {
+	            for (String archivo : mapaArchivos.get(carpetaActual)) {
+	                salida.append(archivo + "\n");
+	            }
+	            if (carpetaActual.equals("Documentos")) {
+	                salida.append("expediente\n");
+	            }
+	        }
+	        salida.append("\n");
+
+	    } else if (orden.equals("cd")) {
+	        if (partes.length < 2) {
+	            salida.append("cd: falta el nombre de la carpeta\n\n");
+	        } else {
+	            // Coge todo lo que va después de "cd " (sirve para "Papelera de reciclaje")
+	            String destino = comando.substring(2).trim();
+	            if (destino.equals("..")) {
+	                carpetaActual = "";
+	                actualizarPosicion();
+	            } else {
+	                String carpeta = buscarCarpeta(destino);
+	                if (!carpetaActual.isEmpty() || carpeta == null) {
+	                    salida.append("cd: " + destino + ": no existe\n\n");
+	                } else {
+	                    carpetaActual = carpeta;
+	                    actualizarPosicion();
+	                }
+	            }
+	        }
+
+	    } else if (orden.equals("cat")) {
+	        if (partes.length < 2) {
+	            salida.append("cat: falta el nombre del archivo\n\n");
+	            return;
+	        }
+	        String archivo = partes[1];
+
+	        if (carpetaActual.equals("Documentos")) {
+	            if (archivo.equalsIgnoreCase("expediente")) {
+	                if (partida.getPendrive().getEstado_expediente_jefe().equals(EstadoDocumento.CONSEGUIDO)) {
+	                    new JFrameModeloExpediente(Expediente.directorSis());
+	                } else if (!permiso) {
+	                    salida.append("Permiso denegado\n\n");
+	                } else {
+	                    this.setVisible(false);
+	                    new JFrameDocConseguido("DOC_EXPEDIENTE_JEFE");
+	                }
+	            } else {
+	                salida.append("Archivo no encontrado\n\n");
+	            }
+
+	        } else if (carpetaActual.equals("Escritorio")) {
+	            if (archivo.equalsIgnoreCase("papelera")) {
+	                new JFramePapelera();
+	            } else if (archivo.equalsIgnoreCase("chat")) {
+	                new JFrameChat(this.partida);
+	            } else if (archivo.equalsIgnoreCase("terminal")) {
+	                new JFrameTerminal(this.partida);
+	            } else {
+	                salida.append("Archivo no encontrado\n\n");
+	            }
+
+	        } else {
+	            salida.append("Ubicación incorrecta\n\n");
+	        }
+
+	    } else if (orden.equals("chmod")) {
+	        if (partes.length < 3 || !partes[1].equals("+r")) {
+	            salida.append("Uso: chmod +r <archivo>\n\n");
+	        } else if (carpetaActual.equals("Documentos") && partes[2].equalsIgnoreCase("expediente")) {
+	            permiso = true;
+	            salida.append("Permiso actualizado\n\n");
+	        } else {
+	            salida.append("No se puede cambiar el permiso de este archivo\n\n");
+	        }
+
+	    } else {
+	        salida.append("Comando no encontrado: " + comando + "\n");
+	        salida.append("Escribe 'help' para ver los comandos disponibles.\n\n");
+	    }
 	}
 	
 	

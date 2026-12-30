@@ -592,11 +592,43 @@ public class GestorBD {
 			
 			//ID pendrive
 			String sqlId="SELECT ID_PD FROM PARTIDA WHERE ID_PART=?";
+			pstmt=con.prepareStatement(sqlId);
 			
+			pstmt.setInt(1, p.getIdPartida());
+			ResultSet rs = pstmt.executeQuery();
+
+			if (!rs.next()) {
+				System.err.format("\n* No existe la partida con ID %d", p.getIdPartida());
+				rs.close();
+				pstmt.close();
+				return;
+			}
+			int idPendrive = rs.getInt("ID_PD");
+			rs.close();
+			pstmt.close();
+			
+			//Borrar partida
+			String sqlPartida="DELETE FROM PARTIDA WHERE ID_PART=?";
+			pstmt=con.prepareStatement(sqlPartida);
+			pstmt.setInt(1, p.getIdPartida());
+			int filas=pstmt.executeUpdate();
+			pstmt.close();
+			System.out.format("\n- Se han borrado %d partida", filas);
+
+
+			//Borrar pendrive 
+			String sqlPendrive="DELETE FROM PENDRIVE WHERE ID_PD=?"
+					+ "AND NOT EXISTS (SELECT 1 FROM PARTIDA WHERE ID_PD=?)";
+			pstmt=con.prepareStatement(sqlPendrive);
+			pstmt.setInt(1, idPendrive);
+			pstmt.setInt(2, idPendrive);
+			filas = pstmt.executeUpdate();
+			pstmt.close();
+			System.out.format("\n- Se han borrado %d pendrive", filas);
 			
 			
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
+			
 			System.err.println("Error al borrar datos: " + e.getMessage());
 		}
 	}

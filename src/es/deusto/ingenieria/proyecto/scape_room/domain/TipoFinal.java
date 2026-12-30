@@ -51,12 +51,12 @@ public enum TipoFinal {
 	
 	public ImageIcon getFondo() {
 		return switch (this) {
-		case SIS -> new ImageIcon("images/tipo_final/fondoFinalSis2.png");
-		case CARCEL -> new ImageIcon("images/tipo_final/fondoFinalCarcel2.png");
-		case MUERTE -> 	new ImageIcon("images/tipo_final/fondoFinalMuerte2.png");
-		case FUGA -> new ImageIcon("images/tipo_final/fondoFinalFuga2.png");
+		case SIS -> new ImageIcon("images/tipo_final/fondoFinalSis.png");
+		case CARCEL -> new ImageIcon("images/tipo_final/fondoFinalCarcel.png");
+		case MUERTE -> 	new ImageIcon("images/tipo_final/fondoFinalMuerte.png");
+		case FUGA -> new ImageIcon("images/tipo_final/fondoFinalFuga.png");
 		
-		default -> new ImageIcon("images/tipo_final/fondoFinalVirus2.png");					
+		default -> new ImageIcon("images/tipo_final/fondoFinalVirus.png");					
 	};	
 	}
 }
