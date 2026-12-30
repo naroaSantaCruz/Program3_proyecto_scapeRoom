@@ -204,7 +204,7 @@ public class JFrameTerminal extends JFrame{
 			} else if(partes[1].equalsIgnoreCase("papelera")) {
 				new JFramePapelera();
 			}else if(partes[1].equalsIgnoreCase("chat")) {
-				new JFrameChat();
+				new JFrameChat(this.partida);
 			}else if(partes[1].equalsIgnoreCase("terminal")) {
 				new JFrameTerminal(this.partida);
 			}

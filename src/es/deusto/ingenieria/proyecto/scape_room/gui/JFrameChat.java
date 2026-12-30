@@ -88,7 +88,8 @@ public class JFrameChat extends JFrame{
 	private ImageIcon imagenB = new ImageIcon(imagenReB);
 	
 
-	public JFrameChat() {
+	public JFrameChat(Partida partida) {
+		this.partida = partida;
 		this.setTitle("BlackBox Chat");
 		this.setSize(1200, 800);
 		this.setResizable(false);
@@ -303,7 +304,7 @@ public class JFrameChat extends JFrame{
 	
 	public void abrirArchivo() {
 		//dependiendo del estado del archivo en el pendrive se abre directamente o pide contraseña
-		if (partida.getPendrive().getEstado_armas_sis().equals(EstadoDocumento.BLOQUEADO)) {
+		if (this.partida.getPendrive().getEstado_armas_sis().equals(EstadoDocumento.BLOQUEADO)) {
 			contraseñaArchivo();
 			return;
 		} else {
