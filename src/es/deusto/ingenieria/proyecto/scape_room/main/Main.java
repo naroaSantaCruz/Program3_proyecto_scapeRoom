@@ -4,6 +4,10 @@ package es.deusto.ingenieria.proyecto.scape_room.main;
 import es.deusto.ingenieria.proyecto.scape_room.gui.JDialogVirus;
 import es.deusto.ingenieria.proyecto.scape_room.gui.JFrameChat;
 import es.deusto.ingenieria.proyecto.scape_room.gui.JDialogHistoria;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 
 import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
@@ -27,6 +31,8 @@ public class Main {
 //		gestor.inicializarTablaCriptico();
 //		gestor.insertarPartidasTerminadas();
 		JFrameMenuPrincipal ventanMenu = new JFrameMenuPrincipal();
+			
+	
 	}
-
+	
 }

@@ -194,8 +194,8 @@ public class Partida {
 
 
 
-	private int idCripticoRandom() {
-		int numCriptico = 1;
+	private static int idCripticoRandom() {
+		int numCriptico = -1;
 		try(BufferedReader reader = new BufferedReader(new FileReader("documents/cripticos.csv"))){
 			while (reader.readLine()!=null) {
 				numCriptico ++;
@@ -204,8 +204,7 @@ public class Partida {
 			System.err.println("Error: no se a podido abrir el fichero de los crípticos");
 		}
 	
-		int idCriptico = ((int) Math.random()*numCriptico+1);
-		
+		int idCriptico = (int) (Math.random()*numCriptico) +1;
 		
 		return idCriptico;
 	}
@@ -278,7 +277,7 @@ public class Partida {
 		
 		return tipoFinal;
 	}
-	
+
 }
 
 

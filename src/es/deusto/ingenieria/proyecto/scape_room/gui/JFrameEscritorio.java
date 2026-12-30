@@ -17,6 +17,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -661,13 +662,14 @@ public class JFrameEscritorio extends JFrame{
 
 	private void generarNotes() {
 		nota = new JDialogStickyNote(this);
-		nota.setTexto(true);
-		nota.setLocation(160, 180);
+		ArrayList<Integer> posiciones = nota.posicion();
+		nota.setTexto(true, partida);
+		nota.setLocation(posiciones.get(0), posiciones.get(1));
 		nota.setVisible(true);
 		
 		notaPista = new JDialogStickyNote(this);
-		notaPista.setTexto(false);
-		notaPista.setLocation(1200, 500);
+		notaPista.setTexto(false, partida);
+		notaPista.setLocation(posiciones.get(2), posiciones.get(3));
 		notaPista.setVisible(true);
 	}
 	

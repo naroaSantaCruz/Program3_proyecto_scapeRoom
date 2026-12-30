@@ -36,6 +36,7 @@ public class JBotonLore extends JButton{
 		this.setForeground(new Color(170,235,255));
 		this.setHorizontalTextPosition(JButton.CENTER);
 		this.setVerticalTextPosition(JButton.CENTER);
+		this.setFocusPainted(false);
 		
 		this.addMouseListener(new MouseAdapter() {
 
