@@ -287,7 +287,7 @@ public class GestorBD {
 			int filas=pstmt.executeUpdate();
 			pstmt.close();
 			
-			//REVISAR ID PARTIDA
+			
 			if (filas==1) {
 				pstmt = con.prepareStatement("SELECT last_insert_rowid()");//Se recupera el id que la BBDD le ha asignado a la partida
 				ResultSet rs = pstmt.executeQuery();
@@ -578,6 +578,30 @@ public class GestorBD {
 	        System.err.println("Error al borrar datos: " + e.getMessage());
 	    }
 	}
+	
+	
+	
+	public void borrarPartida(Partida p) {
+		try(Connection con =DriverManager.getConnection(CONNECTION_STRING)){
+			
+			//Claves externas
+			PreparedStatement pstmt = con.prepareStatement("PRAGMA foreign_keys = ON");
+			pstmt.execute();
+			pstmt.close();
+			
+			
+			//ID pendrive
+			String sqlId="SELECT ID_PD FROM PARTIDA WHERE ID_PART=?";
+			
+			
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			System.err.println("Error al borrar datos: " + e.getMessage());
+		}
+	}
+	
+	
 	
 	public void crearPartida(Partida p) {
 		crearPartida(p.getTiempoTotal(), p.getDificultad(), p.getNombreJugador(), p.getFechaInicio(),
