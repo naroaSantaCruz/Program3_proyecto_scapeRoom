@@ -26,6 +26,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.BordePanelesMenu;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.BordeVentana;
@@ -276,7 +277,38 @@ public class JFrameCrearCargarpartida extends JFrame{
 		bEliminarPartida.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				//TODO pensar como se va a borrar la partida
+				if(partidaSel!=-1) {
+					Partida partidaABorrar = partidasEmpezadas.get(partidaSel);
+					//TODO poner algo bonito 
+					int confirmacion = JOptionPane.showConfirmDialog(
+		                    JFrameCrearCargarpartida.this,
+		                    "¿Seguro que quieres eliminar la partida de " + partidaABorrar.getNombreJugador() + "?",
+		                    "Confirmar eliminación",
+		                    JOptionPane.YES_NO_OPTION,
+		                    JOptionPane.WARNING_MESSAGE
+		            );
+					
+					
+					if(confirmacion==JOptionPane.YES_OPTION) {
+						GestorBD gestorBD = new GestorBD();
+		                gestorBD.borrarPartida(partidaABorrar);
+
+		                partidasEmpezadas.remove(partidaSel);
+
+		                partidaSel = -1;
+		                bCargarPartida.setVisible(false);
+		                bEliminarPartida.setVisible(false);
+
+		                //Refrescar los paneles
+		                panelCentral.removeAll();
+		                panelesPartidasEmpezadas(partidasEmpezadas);
+		                panelCentral.revalidate();
+		                panelCentral.repaint();
+					}
+					
+					
+				}
+				
 			}
 			
 		});
