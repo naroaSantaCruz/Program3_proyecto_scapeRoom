@@ -32,6 +32,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 import es.deusto.ingenieria.proyecto.scape_room.db.GestorBD;
+import es.deusto.ingenieria.proyecto.scape_room.domain.EstadoDocumento;
 import es.deusto.ingenieria.proyecto.scape_room.domain.Partida;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JBotonInicio;
 import es.deusto.ingenieria.proyecto.scape_room.gui.components.JPanelTimer;
@@ -394,6 +395,7 @@ public class JFrameEscritorio extends JFrame{
 			String escrito=barraBusqueda.getText();
 			if (((JPanelAnagrama) panelAnag).comprobar(escrito)) {
 				new JFrameDocConseguido("DOC_CORRUPTOS");
+				//partida.getPendrive().actualizarEstado_corruptos(EstadoDocumento.CONSEGUIDO);
 				panelAnag.setVisible(false);
 				barraBusqueda.setText("Buscar");
 			}else {
@@ -484,6 +486,7 @@ public class JFrameEscritorio extends JFrame{
 					"¿Quieres reiniciar la partida?", "Apagar", JOptionPane.YES_NO_OPTION);
 			if (r == JOptionPane.YES_OPTION) {
 				JFrameEscritorio.this.dispose();
+				cerrarApps();
 				new JFrameEscritorio(partida);
 				panelTimer.terminarHilo();
 		}
@@ -503,6 +506,7 @@ public class JFrameEscritorio extends JFrame{
 			if (r == JOptionPane.YES_OPTION) {
 				panelTimer.terminarHilo();
 				new GestorBD().guardarPartida(partida);
+				cerrarApps();
 				JFrameEscritorio.this.dispose();
 				new JFrameMenuPrincipal();		
 		}
