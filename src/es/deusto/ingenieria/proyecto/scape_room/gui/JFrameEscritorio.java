@@ -1,12 +1,15 @@
 package es.deusto.ingenieria.proyecto.scape_room.gui;
 
+import java.awt.AWTEvent;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.awt.event.AWTEventListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -91,6 +94,9 @@ public class JFrameEscritorio extends JFrame{
 		private Partida partida;
 		
 		
+		private AWTEventListener oyenteClics;  //para que al pulsar fuera se cierren los jpanels, IA
+		
+		
 		//HACER Q LAS STICKY NOTES NO SALGAN POR ENCIMA DE LOS JFRAMES
 		
 	
@@ -104,6 +110,7 @@ public class JFrameEscritorio extends JFrame{
 		crearPanelAnag();
 		crearPanelTimer();
 		eventosBoton();
+		cerrarPanelesAlPulsarFuera();
 		generarNotes();
 		configurarVentana();
 		this.setVisible(true);
@@ -393,13 +400,15 @@ public class JFrameEscritorio extends JFrame{
 		
 		barraBusqueda.addActionListener(e->{
 			String escrito=barraBusqueda.getText();
-			if (((JPanelAnagrama) panelAnag).comprobar(escrito)) {
-				new JFrameDocConseguido("DOC_CORRUPTOS");
-				//partida.getPendrive().actualizarEstado_corruptos(EstadoDocumento.CONSEGUIDO);
-				panelAnag.setVisible(false);
-				barraBusqueda.setText("Buscar");
-			}else {
-				barraBusqueda.setText("Doc_corruptos"); //TODO poner el doc que es
+			if(partida.getPendrive().getEstado_corruptos().equals(EstadoDocumento.BLOQUEADO)) {
+				if (((JPanelAnagrama) panelAnag).comprobar(escrito)) {
+					new JFrameDocConseguido("DOC_CORRUPTOS");
+					//partida.getPendrive().actualizarEstado_corruptos(EstadoDocumento.CONSEGUIDO);
+					panelAnag.setVisible(false);
+					barraBusqueda.setText("Buscar");
+				}else {
+					barraBusqueda.setText("Doc_corruptos"); //TODO poner el doc que es
+				}
 			}
 		});
 		
@@ -679,6 +688,43 @@ public class JFrameEscritorio extends JFrame{
 	
 	
 	
+	//Código extraído de una fuente externa (IA): ------------------
+	//Fuente: Claude
+	//Código adaptado a nuestro proyecto
+	private void cerrarPanelesAlPulsarFuera() {
+		oyenteClics = evento -> {
+			if (evento.getID() != MouseEvent.MOUSE_PRESSED) {
+				return;                                   // solo me interesan los clics
+			}
+			Component origen = ((MouseEvent) evento).getComponent();
+			if (origen == null) {
+				return;
+			}
+
+			cerrarSiFuera(menuDesplegable, bInicio, origen);
+			cerrarSiFuera(panelPendrive, bFlecha, origen);
+			cerrarSiFuera(panelAnag, barraBusqueda, origen);
+
+			// al cerrarse, cada panel deja sus cosas como las dejaba su botón
+			if (!panelPendrive.isVisible()) {
+				pOpcionesPendrive.setVisible(false);
+			}
+			if (!panelAnag.isVisible()) {
+				barraBusqueda.setText("Buscar");
+			}
+		};
+		Toolkit.getDefaultToolkit().addAWTEventListener(oyenteClics, AWTEvent.MOUSE_EVENT_MASK);
+	}
+
+	// Cierra el panel si está abierto y el clic no ha sido ni dentro de él ni en su botón
+	private void cerrarSiFuera(JPanel panel, Component botonQueLoAbre, Component origen) {
+		if (panel.isVisible()
+				&& !SwingUtilities.isDescendingFrom(origen, panel)
+				&& !SwingUtilities.isDescendingFrom(origen, botonQueLoAbre)) {
+			panel.setVisible(false);
+		}
+	}
+	//---------------------------------------------------------------
 
 
 	// --------------------------------
@@ -691,11 +737,25 @@ public class JFrameEscritorio extends JFrame{
 		panelPrincipal.setFocusable(true);
 		this.add(panelPrincipal);
 		
+		
+		
+		this.addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosed(WindowEvent e) {
+				Toolkit.getDefaultToolkit().removeAWTEventListener(oyenteClics);
+			}
+		});
+		
 		this.setTitle("Escritorio");
 		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		this.setLocationRelativeTo(null);
 		this.setResizable(false);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		
+		
+		
+		
 	}
 	
 }

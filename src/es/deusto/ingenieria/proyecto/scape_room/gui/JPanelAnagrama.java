@@ -33,6 +33,7 @@ public class JPanelAnagrama extends JPanel {
 		this.setLayout(new BorderLayout());
 		this.setBorder(BorderFactory.createLineBorder(Color.GRAY));
 		this.setVisible(false);
+		
 
 		String[][] frases = {
 				{"restaurantes cerCa de mi"},          // C
@@ -50,6 +51,7 @@ public class JPanelAnagrama extends JPanel {
 				{"mejores películas de cOmedia"},      // O
 				{"receta fácil salmón al horno"}
 		};
+		mezclar(frases, frases.length);
 		String[] columnas = { "Búsquedas recientes" };
 		modelo = new DefaultTableModel(frases, columnas) {
 			private static final long serialVersionUID = 1L;
@@ -133,4 +135,33 @@ public class JPanelAnagrama extends JPanel {
 	public boolean comprobar(String texto) {
 		return texto.trim().equalsIgnoreCase(CONTRASENA);
 	}
+	
+	
+	public static void mezclar(String[][] frases, int n) {
+		//Caso base -> 1 o menos frases q ordenar
+		if(n<=1) {
+			return;
+		}
+		
+		//Caso recursivo -> cojer posicion aleatoria entre 0 y n-1, 
+		//intercambio la elegida con la última de las n, mezclo las n-1 que quedan
+		else {
+			int i = (int) (Math.random() * n); 
+			
+			String[] temporal = frases[i];
+			frases[i]=frases[n-1];
+			frases[n-1]=temporal;
+			
+			mezclar(frases,n-1);
+			
+		}
+	}
+	
+	/*public static void main(String[] args) {
+		String[][] prueba = { {"uno"}, {"dos"}, {"tres"}, {"cuatro"} };
+		mezclar(prueba, prueba.length);
+		for (String[] f : prueba) {
+			System.out.println(f[0]);
+		}
+	}*/
 }
